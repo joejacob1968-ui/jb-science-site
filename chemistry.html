@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChemLearn – J & B Science</title>
+<link rel="stylesheet" href="assets/learn.css">
+<style>
+.ptable{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;max-width:640px}
+.el{border:1px solid var(--line);border-radius:8px;padding:6px 4px;text-align:center;cursor:pointer;background:#fff;font:600 1rem Poppins;line-height:1.1}
+.el small{display:block;font:500 .65rem Inter;color:var(--muted)}
+.el.metal{background:#e6fcf5}.el.nonmetal{background:#fff4e6}.el.noble{background:#f3f0ff}.el.metalloid{background:#fff9db}
+.el[aria-pressed=true]{outline:3px solid var(--accent)}
+.eq{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:600 1.15rem Poppins;margin:10px 0}
+.eq input{width:52px;font:600 1rem Inter;padding:6px;border:1px solid var(--line);border-radius:8px;text-align:center}
+.ph-bar{height:28px;border-radius:999px;background:linear-gradient(90deg,#e03131,#f76707,#fab005,#fcc419,#a9e34b,#40c057,#20c997,#15aabf,#228be6,#4c6ef5,#7048e8,#9c36b5,#862e9c,#5f3dc4)}
+</style>
+</head><body>
+<script>
+window.MODULE = {
+ name:'ChemLearn', accent:'#0c8599', accentSoft:'#e3fafc',
+ hero:{ img:'img/chemistry_banner.jpg', kicker:'Chemistry · Matter and materials', title:'Matter, Atoms, Reactions and Acids',
+   text:'Understand what everything is made of and how substances change — with real-life examples from the kitchen, the farm and the factory.',
+   chips:['Grades 7–10','4 lessons','4 interactive labs','12-question quiz','Mobile-friendly'] },
+ caps:{ title:'Matches CAPS', text:'Builds on the CAPS Senior Phase "Matter and Materials" strand (Grades 7–9) and prepares learners for Grade 10 Physical Sciences chemistry: the particle model, atomic structure, the periodic table, reactions and acids and bases.' },
+ footer:'J &amp; B Science · ChemLearn. Photos are realistic classroom scenes created for this site. Always follow your teacher\'s safety rules in the laboratory.',
+ lessons:[
+ { title:'Matter and the particle model', img:'img/c_matter.jpg', alt:'Beakers of ice, liquid water and boiling water showing three states of matter',
+   blurb:'Solids, liquids and gases, how particles behave and what happens when matter changes state.',
+   outcomes:['Describe the arrangement and movement of particles in solids, liquids and gases','Name the changes of state and whether energy is absorbed or released','Explain diffusion using the particle model','Classify matter as pure substances or mixtures'],
+   html:`<p><b>Matter</b> is anything that has mass and takes up space. All matter is made of tiny <b>particles</b> (atoms, molecules or ions) that are always moving and have spaces between them.</p>
+   <p><b>Solid:</b> particles tightly packed in a fixed pattern, vibrating in place — fixed shape and volume.<br>
+   <b>Liquid:</b> particles close together but able to slide past each other — fixed volume, takes the shape of its container.<br>
+   <b>Gas:</b> particles far apart, moving fast and randomly — no fixed shape or volume, can be compressed.</p>
+   <p><b>Changes of state:</b> melting (solid → liquid), evaporation/boiling (liquid → gas), condensation (gas → liquid), freezing (liquid → solid) and sublimation (solid → gas). Heating gives particles more <b>kinetic energy</b>; cooling removes it. Changes of state are <b>physical changes</b> — no new substance forms.</p>
+   <p><b>Diffusion</b> is the spreading of particles from a region of high concentration to low concentration — that is why you can smell food cooking from another room.</p>
+   <p><b>Pure substances</b> are elements (one type of atom, e.g. copper) or compounds (two or more elements chemically joined, e.g. water H₂O). <b>Mixtures</b> contain substances that are not chemically joined (e.g. salt water, air) and can be separated by filtration, evaporation, distillation or chromatography.</p>`,
+   terms:[['Matter','Anything that has mass and occupies space.'],['Particle model','The idea that all matter is made of tiny moving particles.'],['Melting point','The temperature at which a solid turns into a liquid.'],['Diffusion','Net movement of particles from high to low concentration.'],['Mixture','Two or more substances combined but not chemically bonded.']],
+   example:{ q:'Explain, using the particle model, why a balloon left in the sun gets bigger.',
+     a:'<p>The sun heats the gas inside. The gas particles gain kinetic energy, move faster and hit the inside of the balloon harder and more often, so the pressure rises and the rubber stretches outwards.</p>' },
+   life:'Washing hung on a line dries even on a cool day because water <b>evaporates</b> below its boiling point: the fastest-moving water particles escape from the surface of the cloth.',
+   check:{ q:'Is dissolving sugar in tea a physical or a chemical change?', a:'A <b>physical change</b> — the sugar particles spread between the water particles but no new substance is made. Evaporating the water gives back the sugar.' } },
+ { title:'Atoms and the periodic table', img:'img/c_elements.jpg', alt:'Samples of copper wire, sulfur powder, magnesium ribbon, charcoal and iron filings',
+   blurb:'Protons, neutrons and electrons, atomic and mass numbers, and how the periodic table is organised.',
+   outcomes:['Name the sub-atomic particles with their charges and positions','Use atomic number and mass number to find protons, neutrons and electrons','Write electron arrangements for the first 20 elements','Describe groups, periods, metals and non-metals'],
+   html:`<p>An <b>atom</b> is the smallest particle of an element. It has a tiny, dense <b>nucleus</b> containing <b>protons</b> (positive) and <b>neutrons</b> (no charge), surrounded by <b>electrons</b> (negative) in energy levels (shells).</p>
+   <p><b>Atomic number (Z)</b> = number of protons (= number of electrons in a neutral atom).<br><b>Mass number (A)</b> = protons + neutrons, so <span class="formula">neutrons = A − Z</span></p>
+   <p>Electrons fill shells from the inside out. For the first 20 elements: 1st shell holds 2, 2nd holds 8, 3rd holds 8, then the 4th starts. For example sodium (Z = 11) is <b>2, 8, 1</b>.</p>
+   <p>The <b>periodic table</b> arranges elements by increasing atomic number. <b>Groups</b> (columns) have the same number of outer electrons and similar properties — Group 1 alkali metals react strongly with water; Group 18 noble gases are very unreactive. <b>Periods</b> (rows) show the number of occupied shells. Metals are on the left, non-metals on the right.</p>`,
+   terms:[['Proton','Positive particle in the nucleus; relative mass 1.'],['Neutron','Neutral particle in the nucleus; relative mass 1.'],['Electron','Negative particle orbiting the nucleus; very small mass.'],['Atomic number (Z)','Number of protons in an atom.'],['Group','A vertical column of elements with similar properties.']],
+   example:{ q:'Chlorine has Z = 17 and A = 35. How many protons, neutrons and electrons does a chlorine atom have?',
+     a:'<p>Protons = 17, electrons = 17, neutrons = 35 − 17 = <b>18</b>. Electron arrangement: <b>2, 8, 7</b> (7 outer electrons → Group 17).</p>' },
+   life:'South Africa is the world\'s largest producer of platinum, a transition metal found in the Bushveld Complex. It is used in catalytic converters that clean car exhaust gases.',
+   check:{ q:'Which element has the electron arrangement 2, 8, 2?', a:'Z = 2 + 8 + 2 = 12, so it is <b>magnesium (Mg)</b>, a Group 2 metal.' } },
+ { title:'Chemical reactions', img:'img/c_reactions.jpg', alt:'Vinegar and baking soda fizzing in a flask while a balloon inflates',
+   blurb:'Reactants and products, signs of a reaction, conservation of mass and balancing equations.',
+   outcomes:['Identify reactants and products in a word or symbol equation','Recognise the signs that a chemical reaction has happened','Explain the law of conservation of mass','Balance simple chemical equations'],
+   html:`<p>In a <b>chemical change</b> new substances form. The starting substances are <b>reactants</b>; the new substances are <b>products</b>: reactants → products.</p>
+   <p><b>Signs of a reaction:</b> gas bubbles, a colour change, a precipitate (solid) forming, light or a flame, or a temperature change (exothermic reactions release heat; endothermic reactions absorb heat).</p>
+   <p><b>Law of conservation of mass:</b> in a closed system the total mass of the reactants equals the total mass of the products. Atoms are only rearranged — never created or destroyed — so a chemical equation must be <b>balanced</b>: the same number of each type of atom on both sides.</p>
+   <p>To balance an equation, change only the <b>coefficients</b> (big numbers in front), never the small subscripts in a formula.</p>
+   <p>Common reaction types: <b>combustion</b> (fuel + oxygen → carbon dioxide + water), <b>acid + metal</b> → salt + hydrogen, <b>acid + base</b> → salt + water, <b>acid + carbonate</b> → salt + water + carbon dioxide.</p>`,
+   terms:[['Reactant','A substance that is used up in a reaction.'],['Product','A new substance formed in a reaction.'],['Exothermic','A reaction that releases energy (heat) to the surroundings.'],['Endothermic','A reaction that absorbs energy from the surroundings.'],['Coefficient','The number in front of a formula used to balance an equation.']],
+   example:{ q:'Balance: H₂ + O₂ → H₂O',
+     a:'<p>There are 2 O atoms on the left but only 1 on the right, so put 2 in front of H₂O: H₂ + O₂ → 2H₂O. Now there are 4 H on the right, so put 2 in front of H₂:</p><p><b>2H₂ + O₂ → 2H₂O</b> (4 H and 2 O on each side).</p>' },
+   life:'A cooking-gas (LPG) flame is a combustion reaction: propane burns in oxygen to give carbon dioxide, water and lots of heat. Without enough air it forms poisonous carbon monoxide — always cook with a window open.',
+   check:{ q:'When vinegar is added to baking soda, the mass of the open beaker decreases. Does this break the law of conservation of mass?', a:'No. Carbon dioxide <b>gas escapes</b> into the air. In a closed container (e.g. with a balloon over the flask) the total mass stays the same.' } },
+ { title:'Acids, bases and pH', img:'img/c_acids.jpg', alt:'Test tubes of red cabbage indicator showing colours from red to green',
+   blurb:'Properties of acids and bases, the pH scale, indicators and neutralisation.',
+   outcomes:['List properties and everyday examples of acids and bases','Use the pH scale to classify solutions','Explain how indicators work','Write word equations for neutralisation'],
+   html:`<p><b>Acids</b> taste sour, turn blue litmus red and have a pH below 7 (e.g. lemon juice, vinegar, hydrochloric acid in your stomach). <b>Bases</b> feel soapy, turn red litmus blue and have a pH above 7. Bases that dissolve in water are called <b>alkalis</b> (e.g. soap, baking soda, household ammonia).</p>
+   <p>The <b>pH scale</b> runs from 0 to 14: pH &lt; 7 is acidic, pH 7 is neutral (pure water), pH &gt; 7 is basic. The further from 7, the stronger the acid or base.</p>
+   <div class="ph-bar" aria-hidden="true"></div><div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin:4px 0 12px"><span>0 strong acid</span><span>7 neutral</span><span>14 strong base</span></div>
+   <p><b>Indicators</b> change colour depending on pH: litmus, phenolphthalein (colourless in acid, pink in base), universal indicator and natural indicators such as red-cabbage juice.</p>
+   <p><b>Neutralisation:</b> <span class="formula">acid + base → salt + water</span> For example: hydrochloric acid + sodium hydroxide → sodium chloride + water.</p>`,
+   terms:[['Acid','A substance with pH below 7 that turns blue litmus red.'],['Base','A substance with pH above 7 that neutralises acids.'],['Alkali','A base that dissolves in water.'],['Indicator','A substance that changes colour to show pH.'],['Neutralisation','Reaction of an acid with a base to form a salt and water.']],
+   example:{ q:'Complete the word equation: sulfuric acid + magnesium hydroxide → ?',
+     a:'<p>Acid + base → salt + water, so: sulfuric acid + magnesium hydroxide → <b>magnesium sulfate + water</b>.</p>' },
+   life:'Farmers in South Africa add agricultural lime (calcium carbonate) to acidic soils to raise the pH so that crops such as maize grow well. Antacid tablets work the same way by neutralising extra stomach acid.',
+   check:{ q:'A solution turns phenolphthalein pink. Is it acidic or basic?', a:'<b>Basic</b> (alkaline) — phenolphthalein is colourless in acids and neutral solutions and turns pink above about pH 8,2.' } }
+ ],
+ quiz:[
+  {q:'In which state are particles far apart and moving fast in all directions?',o:['Solid','Liquid','Gas','All of them'],a:2,why:'Gas particles have the most kinetic energy and the largest spaces between them.'},
+  {q:'Water vapour forming droplets on a cold glass is called…',o:['evaporation','condensation','sublimation','melting'],a:1,why:'Gas turning into liquid is condensation.'},
+  {q:'Which of these is a mixture?',o:['Copper','Water','Sea water','Carbon dioxide'],a:2,why:'Sea water is salt and other substances dissolved in water, not chemically joined.'},
+  {q:'An atom has Z = 11 and A = 23. How many neutrons?',o:['11','12','23','34'],a:1,why:'Neutrons = A − Z = 23 − 11 = 12.'},
+  {q:'What is the electron arrangement of oxygen (Z = 8)?',o:['2, 6','8','2, 8','6, 2'],a:0,why:'2 electrons in shell 1 and the remaining 6 in shell 2.'},
+  {q:'Elements in the same group have the same…',o:['mass number','number of shells','number of outer electrons','number of neutrons'],a:2,why:'Same outer electrons gives similar chemical properties.'},
+  {q:'Which is a sign of a chemical reaction?',o:['Ice melting','Sugar dissolving','Gas bubbles forming when acid touches a metal','Water boiling'],a:2,why:'A new substance (hydrogen gas) is produced.'},
+  {q:'Which equation is balanced?',o:['H₂ + O₂ → H₂O','2H₂ + O₂ → 2H₂O','H₂ + 2O₂ → H₂O','2H₂ + 2O₂ → H₂O'],a:1,why:'4 H and 2 O on both sides.'},
+  {q:'A reaction that makes the test tube feel hot is…',o:['endothermic','exothermic','physical','neutral'],a:1,why:'Exothermic reactions release heat to the surroundings.'},
+  {q:'A solution has pH 3. It is…',o:['strongly basic','neutral','acidic','weakly basic'],a:2,why:'Below 7 is acidic.'},
+  {q:'Acid + base →',o:['salt + hydrogen','salt + water','oxygen + water','carbon dioxide only'],a:1,why:'Neutralisation produces a salt and water.'},
+  {q:'Which household substance is most likely basic?',o:['Lemon juice','Vinegar','Soap','Cola'],a:2,why:'Soap is alkaline (pH about 9–10).'}
+ ],
+ cards:[['Matter','Anything with mass that takes up space.'],['Solid','Fixed shape and volume; particles vibrate in place.'],['Liquid','Fixed volume, no fixed shape; particles slide past each other.'],['Gas','No fixed shape or volume; particles far apart and fast.'],['Sublimation','Solid changes directly into a gas.'],['Diffusion','Particles spread from high to low concentration.'],['Element','A substance made of only one type of atom.'],['Compound','Two or more elements chemically bonded.'],['Proton','+1 charge, in the nucleus.'],['Neutron','No charge, in the nucleus.'],['Electron','−1 charge, in shells around the nucleus.'],['Atomic number','Number of protons (Z).'],['Mass number','Protons + neutrons (A).'],['Group','Column of the periodic table — same outer electrons.'],['Period','Row of the periodic table — same number of shells.'],['Conservation of mass','Total mass of reactants = total mass of products.'],['Exothermic','Releases heat.'],['Endothermic','Absorbs heat.'],['pH 7','Neutral — e.g. pure water.'],['Neutralisation','Acid + base → salt + water.']],
+ resources:[
+  {tag:'Virtual lab',title:'ChemCollective Virtual Labs',url:'https://chemcollective.org/vlabs',desc:'Carnegie Mellon virtual chemistry lab: mix real chemicals safely online.'},
+  {tag:'Simulations',title:'PhET Chemistry Simulations',url:'https://phet.colorado.edu/',desc:'Build an Atom, States of Matter, Balancing Chemical Equations, pH Scale.'},
+  {tag:'Simulations',title:'CK-12 Chemistry Simulations',url:'https://interactives.ck12.org/simulations/chemistry.html',desc:'Interactive chemistry stories with questions.'},
+  {tag:'Simulations',title:'JavaLab Chemistry',url:'https://javalab.org/en/category/chemistry_en/',desc:'Short, visual simulations of particles, gases and reactions.'},
+  {tag:'Teachers',title:'AACT Classroom Simulations',url:'https://teachchemistry.org/classroom-resources/simulations',desc:'American Association of Chemistry Teachers simulations and lesson plans.'},
+  {tag:'Videos',title:'J & B Science on YouTube',url:'https://www.youtube.com/channel/UCNyirVtMfxVchQP3rCGp_Ow',desc:'Our own video lessons and demonstrations.'}
+ ],
+ initLabs(el){
+  const E=[['H','Hydrogen',1,1,'nonmetal'],['He','Helium',2,4,'noble'],['Li','Lithium',3,7,'metal'],['Be','Beryllium',4,9,'metal'],['B','Boron',5,11,'metalloid'],['C','Carbon',6,12,'nonmetal'],['N','Nitrogen',7,14,'nonmetal'],['O','Oxygen',8,16,'nonmetal'],['F','Fluorine',9,19,'nonmetal'],['Ne','Neon',10,20,'noble'],['Na','Sodium',11,23,'metal'],['Mg','Magnesium',12,24,'metal'],['Al','Aluminium',13,27,'metal'],['Si','Silicon',14,28,'metalloid'],['P','Phosphorus',15,31,'nonmetal'],['S','Sulfur',16,32,'nonmetal'],['Cl','Chlorine',17,35,'nonmetal'],['Ar','Argon',18,40,'noble'],['K','Potassium',19,39,'metal'],['Ca','Calcium',20,40,'metal']];
+  const shells=z=>{const c=[2,8,8,2],o=[];for(const m of c){if(z<=0)break;o.push(Math.min(z,m));z-=m;}return o;};
+  const groupOf=z=>({1:1,2:18,3:1,4:2,5:13,6:14,7:15,8:16,9:17,10:18,11:1,12:2,13:13,14:14,15:15,16:16,17:17,18:18,19:1,20:2})[z];
+  const col=g=>g<=2?g:g-10; // 1,2,3..8 for 13..18
+  const periodOf=z=>z<=2?1:z<=10?2:z<=18?3:4;
+  el.innerHTML=`<div class="kicker">Interactive labs</div><h2>Try it yourself</h2>
+  <div class="lab"><h3>🧪 Periodic table explorer (first 20 elements)</h3><p style="color:var(--muted);margin:0 0 10px">Click an element to see inside its atom.</p>
+   <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start"><div class="ptable" id="pt" style="flex:1 1 360px"></div>
+   <div style="flex:1 1 240px"><svg id="atom" viewBox="0 0 240 240" style="width:100%;max-width:240px" role="img" aria-label="Bohr model of the selected atom"></svg><div class="readout" id="ainfo" aria-live="polite"></div></div></div>
+   <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;margin-top:10px"><span class="el metal" style="cursor:default">metal</span><span class="el nonmetal" style="cursor:default">non-metal</span><span class="el metalloid" style="cursor:default">metalloid</span><span class="el noble" style="cursor:default">noble gas</span></div></div>
+  <div class="lab"><h3>⚖️ Equation balancer</h3>
+   <div class="seg" role="group" aria-label="Choose an equation" id="eqs"></div>
+   <div class="eq" id="eq"></div><div class="readout" id="eqout" aria-live="polite"></div></div>
+  <div class="lab"><h3>🌈 pH explorer</h3>
+   <div class="controls"><label>pH <output id="phV">7</output><input id="ph" type="range" min="0" max="14" step="0.5" value="7"></label></div>
+   <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div id="tube" style="width:60px;height:140px;border:3px solid #1e1a2b;border-top:0;border-radius:0 0 30px 30px;position:relative;overflow:hidden;background:#fff"><div id="liq" style="position:absolute;left:0;right:0;bottom:0;height:70%"></div></div>
+   <div class="readout" id="phout" aria-live="polite" style="flex:1"></div></div></div>
+  <div class="lab"><h3>🔥 Particle model — heat it up</h3>
+   <div class="controls"><label>Temperature <output id="tV">−20 °C</output><input id="tmp" type="range" min="-20" max="140" value="-20"></label></div>
+   <canvas id="pc" width="600" height="260" style="width:100%;max-width:600px;background:#fbfaff;border:1px solid var(--line);border-radius:10px" aria-label="Water particles moving faster as temperature rises"></canvas>
+   <div class="readout" id="pout" aria-live="polite"></div></div>`;
+  const q=s=>el.querySelector(s);
+  // periodic table
+  const pt=q('#pt'); const cells=new Map();
+  for(let p=1;p<=4;p++)for(let c=1;c<=8;c++){const e=E.find(e=>periodOf(e[2])===p&&col(groupOf(e[2]))===c);const d=document.createElement(e?'button':'div');
+    if(e){d.className='el '+e[4];d.innerHTML=`<small>${e[2]}</small>${e[0]}`;d.setAttribute('aria-label',e[1]);d.setAttribute('aria-pressed','false');d.onclick=()=>pick(e);cells.set(e[0],d);} pt.appendChild(d);}
+  function pick(e){const [s,n,z,a,t]=e; cells.forEach(b=>b.setAttribute('aria-pressed','false')); cells.get(s).setAttribute('aria-pressed','true');
+    const sh=shells(z); let svg=`<circle cx="120" cy="120" r="22" fill="#e8590c"/><text x="120" y="117" text-anchor="middle" font-size="11" fill="#fff" font-weight="600">${z}p</text><text x="120" y="130" text-anchor="middle" font-size="11" fill="#fff" font-weight="600">${a-z}n</text>`;
+    sh.forEach((k,i)=>{const r=42+i*24; svg+=`<circle cx="120" cy="120" r="${r}" fill="none" stroke="#c9c2d8" stroke-width="1.5"/>`; for(let j=0;j<k;j++){const an=2*Math.PI*j/k - Math.PI/2; svg+=`<circle cx="${120+r*Math.cos(an)}" cy="${120+r*Math.sin(an)}" r="5" fill="#0c8599"/>`;}});
+    q('#atom').innerHTML=svg;
+    q('#ainfo').innerHTML=`<div>Element<b>${n} (${s})</b></div><div>Z / A<b>${z} / ${a}</b></div><div>p / n / e<b>${z} / ${a-z} / ${z}</b></div><div>Electron arrangement<b>${sh.join(', ')}</b></div><div>Group / Period<b>${groupOf(z)} / ${periodOf(z)}</b></div><div>Type<b>${t==='noble'?'noble gas':t}</b></div>`;}
+  pick(E[10]);
+  // balancer
+  const EQ=[{n:'Water',L:[['H₂',{H:2}],['O₂',{O:2}]],R:[['H₂O',{H:2,O:1}]],ans:[2,1,2]},
+    {n:'Magnesium oxide',L:[['Mg',{Mg:1}],['O₂',{O:2}]],R:[['MgO',{Mg:1,O:1}]],ans:[2,1,2]},
+    {n:'Methane burning',L:[['CH₄',{C:1,H:4}],['O₂',{O:2}]],R:[['CO₂',{C:1,O:2}],['H₂O',{H:2,O:1}]],ans:[1,2,1,2]},
+    {n:'Ammonia',L:[['N₂',{N:2}],['H₂',{H:2}]],R:[['NH₃',{N:1,H:3}]],ans:[1,3,2]}];
+  let cur=0;
+  q('#eqs').innerHTML=EQ.map((e,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${e.n}</button>`).join('');
+  q('#eqs').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;q('#eqs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawEq();});
+  function drawEq(){const e=EQ[cur]; const side=(arr,o)=>arr.map((t,i)=>`<input type="number" min="1" max="9" value="1" data-k="${o+i}" aria-label="Coefficient for ${t[0]}"> ${t[0]}`).join(' <span>+</span> ');
+    q('#eq').innerHTML=side(e.L,0)+' <span>→</span> '+side(e.R,e.L.length); q('#eq').querySelectorAll('input').forEach(i=>i.oninput=count); count();}
+  function count(){const e=EQ[cur], v=[...q('#eq').querySelectorAll('input')].map(i=>Math.max(0,+i.value||0)); const tally=(arr,o)=>{const t={};arr.forEach(([_,at],i)=>{for(const k in at)t[k]=(t[k]||0)+at[k]*v[o+i];});return t;};
+    const L=tally(e.L,0),R=tally(e.R,e.L.length), keys=[...new Set([...Object.keys(L),...Object.keys(R)])], ok=keys.every(k=>L[k]===R[k]);
+    const lowest = ok && v.join()===e.ans.join();
+    q('#eqout').innerHTML=keys.map(k=>`<div>${k} atoms<b style="color:${L[k]===R[k]?'var(--ok)':'var(--bad)'}">${L[k]||0} → ${R[k]||0}</b></div>`).join('')+`<div>Status<b style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?(lowest?'Balanced ✔':'Balanced — can you use smaller numbers?'):'Not balanced yet'}</b></div>`;}
+  drawEq();
+  // pH
+  const PH=[[0,'Battery acid'],[2,'Lemon juice'],[2.5,'Vinegar / cola'],[3,'Stomach acid (1,5–3,5)'],[5.5,'Black coffee'],[7,'Pure water'],[7.5,'Blood (7,4)'],[8.5,'Baking soda solution'],[10,'Soap / milk of magnesia'],[11.5,'Household ammonia'],[13,'Bleach'],[14,'Drain cleaner']];
+  const phCol=p=>`hsl(${Math.round(p<7? p*12 : p===7?120: 120+ (p-7)*24)},75%,50%)`;
+  function ph(){const p=+q('#ph').value; q('#phV').textContent=String(p).replace('.',','); q('#liq').style.background=phCol(p);
+    const near=PH.reduce((a,b)=>Math.abs(b[0]-p)<Math.abs(a[0]-p)?b:a);
+    q('#phout').innerHTML=`<div>Classification<b>${p<7?(p<3?'Strong acid':'Weak acid'):p===7?'Neutral':(p>11?'Strong base':'Weak base')}</b></div><div>Everyday example<b>${near[1]}</b></div><div>Blue litmus<b>${p<7?'turns red':'stays blue'}</b></div><div>Phenolphthalein<b>${p>=8.5?'pink':'colourless'}</b></div>`;}
+  q('#ph').oninput=ph; ph();
+  // particles
+  const c=q('#pc'),x=c.getContext('2d'), N=48, P=[]; for(let i=0;i<N;i++){const gx=i%8,gy=(i/8)|0;P.push({hx:220+gx*22,hy:120+gy*22,x:220+gx*22,y:120+gy*22,vx:Math.random()-0.5,vy:Math.random()-0.5});}
+  function step(){const T=+q('#tmp').value; q('#tV').textContent=T+' °C'; const state=T<0?'solid':T<100?'liquid':'gas';
+    x.clearRect(0,0,600,260); const sp=0.6+Math.max(0,(T+20))/30;
+    P.forEach(p=>{ if(state==='solid'){p.x+= (p.hx-p.x)*0.2 + (Math.random()-0.5)*1.4*sp/2; p.y+=(p.hy-p.y)*0.2+(Math.random()-0.5)*1.4*sp/2;}
+      else{ p.vx+=(Math.random()-0.5)*0.4; p.vy+=(Math.random()-0.5)*0.4 + (state==='liquid'?0.25:0); const m=Math.hypot(p.vx,p.vy)||1, s=state==='liquid'?sp*0.6:sp*1.6; p.vx=p.vx/m*s; p.vy=p.vy/m*s; p.x+=p.vx; p.y+=p.vy;
+        const top=state==='liquid'?150:10; if(p.x<10||p.x>590)p.vx*=-1; if(p.y<top){p.y=top;p.vy=Math.abs(p.vy);} if(p.y>250){p.y=250;p.vy=-Math.abs(p.vy);} p.x=Math.min(590,Math.max(10,p.x)); }
+      x.beginPath(); x.arc(p.x,p.y,8,0,7); x.fillStyle='#0c8599'; x.fill(); });
+    q('#pout').innerHTML=`<div>State of water<b>${state}</b></div><div>Particle movement<b>${state==='solid'?'vibrate in fixed positions':state==='liquid'?'slide past each other':'move fast and freely'}</b></div><div>Next change<b>${state==='solid'?'melting at 0 °C':state==='liquid'?'boiling at 100 °C':'cool below 100 °C to condense'}</b></div>`;
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+ }
+};
+</script>
+<script src="assets/learn.js"></script>
+</body></html>

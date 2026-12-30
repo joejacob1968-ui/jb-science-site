@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulation Lab – J & B Science</title>
+<link rel="stylesheet" href="assets/learn.css">
+<style>
+:root{--accent:#6b3fa8;--accent-soft:#f1ebfa}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.filters button{font:600 .9rem Inter;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.sim .pad{display:flex;flex-direction:column;gap:6px;height:100%}
+.sim .tag.physics{color:#3b5bdb}.sim .tag.chemistry{color:#0c8599}.sim .tag.life{color:#2b8a3e}
+.stage{aspect-ratio:16/10;width:100%;border:0;border-radius:12px;background:#111;display:block}
+.picker{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+</style></head><body>
+<div class="app"><header class="topbar"><div class="brand">Simulation Lab <small>J&amp;B Science</small></div></header>
+<main><div class="wrap">
+ <div class="hero" style="background-image:url('img/physics_banner.jpg');min-height:240px"><div class="in">
+  <div class="kicker" style="color:#ffd8a8">Virtual laboratory</div><h1>Do the experiment — no lab needed</h1>
+  <p>Free, safe simulations you can run on a phone or computer. Start with a featured lab below, or browse the full collection by subject.</p></div></div>
+
+ <section class="section"><div class="kicker">Featured — runs right here</div><h2>Try a simulation now</h2>
+  <div class="picker seg" role="group" aria-label="Featured simulation" id="pick"></div>
+  <iframe id="stage" class="stage" title="Featured PhET simulation" allowfullscreen loading="lazy"></iframe>
+  <p id="hint" style="color:var(--muted);font-size:.92rem;margin-top:8px"></p>
+ </section>
+
+ <section class="section"><div class="kicker">Full collection</div><h2>All simulation websites</h2>
+  <div class="filters" role="group" aria-label="Filter by subject" id="flt"></div>
+  <div class="grid" id="sims"></div></section>
+ <p class="foot">Simulations by PhET Interactive Simulations, University of Colorado Boulder (CC BY 4.0) and the other free providers listed. Links open in a new tab.</p>
+</div></main></div>
+<script>
+const F=[
+ ['Circuit kit','circuit-construction-kit-dc','Physics: build series and parallel circuits with bulbs, batteries and meters. Check V = IR.'],
+ ['Energy skate park','energy-skate-park-basics','Physics: watch kinetic and potential energy change as a skater moves on a ramp.'],
+ ['Waves on a string','wave-on-a-string','Physics: change frequency and amplitude and measure the wavelength.'],
+ ['States of matter','states-of-matter-basics','Chemistry: heat and cool particles and watch solids, liquids and gases form.'],
+ ['Build an atom','build-an-atom','Chemistry: add protons, neutrons and electrons and see which element you make.'],
+ ['pH scale','ph-scale','Chemistry: test everyday liquids and see their pH.'],
+ ['Natural selection','natural-selection','Life Sciences: see how a population of rabbits changes over generations.']];
+const pick=document.getElementById('pick'),stage=document.getElementById('stage'),hint=document.getElementById('hint');
+pick.innerHTML=F.map((f,i)=>`<button aria-pressed="${i===0}" data-i="${i}">${f[0]}</button>`).join('');
+function load(i){const f=F[i];stage.src=`https://phet.colorado.edu/sims/html/${f[1]}/latest/${f[1]}_en.html`;hint.textContent=f[2];pick.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));}
+pick.querySelectorAll('button').forEach(b=>b.onclick=()=>load(+b.dataset.i)); load(0);
+const S=[
+ ['physics','PhET Interactive Simulations','https://phet.colorado.edu/','Award-winning free simulations from the University of Colorado for physics, chemistry and biology.'],
+ ['physics','myPhysicsLab','https://www.myphysicslab.com/','Realistic physics engines: pendulums, springs, collisions and roller coasters.'],
+ ['physics','oPhysics','https://ophysics.com/','Interactive simulations for motion, forces, energy, waves and light.'],
+ ['physics','CK-12 Physics Simulations','https://interactives.ck12.org/simulations/physics.html','Real-world stories with simulations and built-in questions.'],
+ ['physics','Park University Virtual Labs Guide','https://library.park.edu/c.php?g=717135&p=8824063','A library guide listing free online physics labs and tools.'],
+ ['physics','The Physics Classroom Interactives','https://www.physicsclassroom.com/physics-interactives','Guided interactives with worksheets for every topic.'],
+ ['chemistry','JavaLab Chemistry','https://javalab.org/en/category/chemistry_en/','Short, visual simulations of particles, gases and reactions.'],
+ ['chemistry','ACS Virtual Chemistry','https://www.acs.org/education/students/highschool/chemistryclubs/virtual-chemistry.html','American Chemical Society ideas for virtual chemistry activities.'],
+ ['chemistry','AACT Classroom Simulations','https://teachchemistry.org/classroom-resources/simulations','Chemistry simulations with ready-to-use lesson plans.'],
+ ['chemistry','CK-12 Chemistry Simulations','https://interactives.ck12.org/simulations/chemistry.html','Explore atoms, bonding and reactions through interactive stories.'],
+ ['chemistry','ChemCollective Virtual Labs','https://chemcollective.org/vlabs','Carnegie Mellon virtual lab: mix real chemicals safely online.'],
+ ['life','TWU Open Labs Guide','https://libguides.twu.ca/oer/labs','A curated list of free online biology and science labs.'],
+ ['life','PhET Biology','https://phet.colorado.edu/','Natural selection, gene expression and neuron simulations.'],
+ ['life','MERLOT Virtual Biology Labs','https://virtuallabs.merlot.org/vl_biology.html','Peer-reviewed biology virtual labs from MERLOT.'],
+ ['life','LabXchange Biology Simulations','https://www.labxchange.org/org/biologysimulations','Harvard LabXchange simulations of lab techniques like pipetting and PCR.'],
+ ['life','Virtual Biology Lab','https://virtualbiologylab.org/','Ecology and evolution simulations you can run as real experiments.']];
+const name={all:'All',physics:'Physics',chemistry:'Chemistry',life:'Life Sciences'};
+const flt=document.getElementById('flt'),sims=document.getElementById('sims');
+flt.innerHTML=Object.keys(name).map(k=>`<button data-k="${k}" aria-pressed="${k==='all'}">${name[k]}</button>`).join('');
+function draw(k){sims.innerHTML=S.filter(s=>k==='all'||s[0]===k).map(s=>`<a class="card sim res" href="${s[2]}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="pad"><div class="tag ${s[0]}">${name[s[0]]}</div><h3>${s[1]}</h3><p>${s[3]}</p><span style="margin-top:auto;font-weight:600;color:var(--accent)">Open ↗</span></div></a>`).join('');
+ flt.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));}
+flt.querySelectorAll('button').forEach(b=>b.onclick=()=>draw(b.dataset.k)); draw('all');
+</script></body></html>

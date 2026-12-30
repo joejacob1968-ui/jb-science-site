@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhysLearn – J & B Science</title>
+<link rel="stylesheet" href="assets/learn.css">
+</head><body>
+<script>
+window.MODULE = {
+ name:'PhysLearn', accent:'#3b5bdb', accentSoft:'#e7ecff',
+ hero:{ img:'img/physics_banner.jpg', kicker:'Physics · Energy and change', title:'Energy, Circuits, Forces and Waves',
+   text:'Clear notes, worked examples and hands-on virtual labs that show how physics works in everyday South African life — from the lights in your home to the taxi on the road.',
+   chips:['Grades 7–10','4 lessons','3 interactive labs','12-question quiz','Mobile-friendly'] },
+ caps:{ title:'Matches CAPS', text:'Builds on the CAPS Senior Phase "Energy and Change" strand (Grades 7–9) and prepares learners for Grade 10 Physical Sciences: energy, electric circuits, forces and waves.' },
+ footer:'J &amp; B Science · PhysLearn. Photos are realistic classroom scenes created for this site. Simulation links open the original free providers.',
+ lessons:[
+ { title:'Energy and energy transfer', img:'img/p_energy.jpg', alt:'Small solar panel on a sunny windowsill powering a fan and an LED',
+   blurb:'Forms of energy, the law of conservation of energy and how to calculate kinetic and potential energy.',
+   outcomes:['Name the main forms of energy and give an everyday example of each','State the law of conservation of energy','Calculate gravitational potential energy and kinetic energy','Explain efficiency and compare renewable and non-renewable sources'],
+   html:`<p><b>Energy</b> is the ability to do work. It is measured in <b>joules (J)</b>. Energy is never used up — it is <b>transferred</b> from one object to another or <b>transformed</b> from one form to another.</p>
+   <p><b>Stored (potential) energy:</b> gravitational potential energy (a raised object), elastic potential energy (a stretched catapult), chemical potential energy (food, fuel, batteries).<br>
+   <b>Energy of movement and transfer:</b> kinetic energy (anything moving), thermal energy (heat), electrical energy, light and sound.</p>
+   <p><b>Law of conservation of energy:</b> energy cannot be created or destroyed; the total energy of a closed system stays the same.</p>
+   <p><span class="formula">E<sub>p</sub> = m g h</span> &nbsp; <span class="formula">E<sub>k</sub> = ½ m v²</span> &nbsp; <span class="formula">Efficiency = useful energy out ÷ total energy in × 100%</span></p>
+   <p>Here <i>m</i> is mass in kg, <i>g</i> = 9,8 m·s⁻², <i>h</i> is height in m and <i>v</i> is speed in m·s⁻¹. No device is 100% efficient: some energy is always "wasted", usually as heat and sound.</p>
+   <p><b>Renewable</b> sources (solar, wind, hydro-electric) will not run out. <b>Non-renewable</b> sources (coal, oil, natural gas, uranium) took millions of years to form and will run out. Most of South Africa's electricity still comes from coal-fired power stations.</p>`,
+   terms:[['Energy','The ability to do work, measured in joules (J).'],['Kinetic energy','Energy an object has because it is moving.'],['Potential energy','Stored energy because of position, shape or chemical make-up.'],['Efficiency','The percentage of input energy that becomes useful output.'],['Renewable','An energy source that is naturally replaced and will not run out.']],
+   example:{ q:'A 2 kg textbook sits on a shelf 1,5 m above the floor. Calculate its gravitational potential energy.',
+     a:'<p>E<sub>p</sub> = m g h = 2 × 9,8 × 1,5 = <b>29,4 J</b></p><p>If the book falls, this 29,4 J is transformed into kinetic energy just before it hits the floor (ignoring air friction).</p>' },
+   life:'A traditional incandescent bulb is only about 5% efficient — most of the electrical energy becomes heat. An LED gives the same light using far less electricity, which is why switching to LEDs lowers a family\'s electricity bill.',
+   check:{ q:'A cyclist of 70 kg moves at 5 m·s⁻¹. What is her kinetic energy?', a:'E<sub>k</sub> = ½ × 70 × 5² = ½ × 70 × 25 = <b>875 J</b>.' } },
+ { title:'Electric circuits', img:'img/p_circuits.jpg', alt:'Series circuit with batteries, a switch, two glowing bulbs and an ammeter',
+   blurb:'Current, potential difference and resistance; series and parallel circuits and Ohm\'s law.',
+   outcomes:['Draw and read circuit diagrams using standard symbols','Define current, potential difference and resistance with their units','Use Ohm\'s law V = IR','Compare series and parallel circuits'],
+   html:`<p>An electric circuit is a closed path along which charge can flow. It needs an <b>energy source</b> (cell or battery), <b>conductors</b> (wires), a <b>load</b> (bulb, resistor, motor) and usually a <b>switch</b>.</p>
+   <p><b>Current (I)</b> is the rate of flow of charge, measured in <b>amperes (A)</b> with an ammeter connected <b>in series</b>.<br>
+   <b>Potential difference (V)</b> is the energy transferred per unit charge, measured in <b>volts (V)</b> with a voltmeter connected <b>in parallel</b>.<br>
+   <b>Resistance (R)</b> opposes the flow of charge, measured in <b>ohms (Ω)</b>.</p>
+   <p><span class="formula">V = I × R</span> (Ohm's law — for a resistor at constant temperature)</p>
+   <svg viewBox="0 0 620 200" role="img" aria-label="Series circuit on the left and parallel circuit on the right" style="width:100%;max-width:620px;background:#fff;border:1px solid var(--line);border-radius:12px;margin:8px 0">
+     <g stroke="#1e1a2b" stroke-width="2.5" fill="none">
+       <path d="M40 40 H260 V160 H40 Z"/><line x1="135" y1="150" x2="135" y2="170" stroke-width="4"/><line x1="148" y1="155" x2="148" y2="165"/>
+       <circle cx="110" cy="40" r="14" fill="#fff"/><path d="M100 30 L120 50 M120 30 L100 50"/>
+       <circle cx="190" cy="40" r="14" fill="#fff"/><path d="M180 30 L200 50 M200 30 L180 50"/>
+       <path d="M360 40 H580 V160 H360 Z"/><path d="M420 40 V100 H520 V40"/>
+       <line x1="455" y1="150" x2="455" y2="170" stroke-width="4"/><line x1="468" y1="155" x2="468" y2="165"/>
+       <circle cx="470" cy="40" r="14" fill="#fff"/><path d="M460 30 L480 50 M480 30 L460 50"/>
+       <circle cx="470" cy="100" r="14" fill="#fff"/><path d="M460 90 L480 110 M480 90 L460 110"/>
+     </g>
+     <text x="150" y="105" text-anchor="middle" font-size="15" font-weight="600">Series</text>
+     <text x="150" y="190" text-anchor="middle" font-size="12" fill="#5d5670">one path · same current everywhere</text>
+     <text x="470" y="135" text-anchor="middle" font-size="15" font-weight="600">Parallel</text>
+     <text x="470" y="190" text-anchor="middle" font-size="12" fill="#5d5670">many paths · same voltage across each branch</text>
+   </svg>
+   <p><b>Series:</b> R<sub>total</sub> = R₁ + R₂; the current is the same everywhere; the voltages across the resistors add up to the battery voltage. If one bulb blows, all go out.<br>
+   <b>Parallel:</b> 1/R<sub>total</sub> = 1/R₁ + 1/R₂; each branch gets the full battery voltage; the branch currents add up to the total current (the junction rule). If one bulb blows, the others stay on — this is how houses are wired.</p>`,
+   terms:[['Current (I)','Rate of flow of charge; unit ampere (A).'],['Potential difference (V)','Energy transferred per coulomb of charge; unit volt (V).'],['Resistance (R)','Opposition to current; unit ohm (Ω).'],['Series','Components connected one after another in a single path.'],['Parallel','Components connected in separate branches.']],
+   example:{ q:'A 6 Ω and a 3 Ω resistor are connected in parallel to a 6 V battery. Find the total resistance and the total current.',
+     a:'<p>1/R = 1/6 + 1/3 = 1/6 + 2/6 = 3/6 → <b>R = 2 Ω</b></p><p>I = V ÷ R = 6 ÷ 2 = <b>3 A</b> (1 A through the 6 Ω branch + 2 A through the 3 Ω branch).</p>' },
+   life:'During load-shedding, many homes use inverters and batteries. Plugging too many appliances into one multi-plug draws a large total current through one wire, which can overheat it — that is why circuit breakers trip.',
+   check:{ q:'What current flows through a 12 Ω resistor connected to a 3 V cell?', a:'I = V ÷ R = 3 ÷ 12 = <b>0,25 A</b>.' } },
+ { title:'Forces and motion', img:'img/p_forces.jpg', alt:'Dynamics trolley rolling down a wooden ramp beside a spring balance and ruler',
+   blurb:'Contact and non-contact forces, weight, friction and Newton\'s three laws of motion.',
+   outcomes:['Tell the difference between contact and non-contact forces','Calculate weight using w = mg','Apply Newton\'s three laws to everyday situations','Calculate average speed'],
+   html:`<p>A <b>force</b> is a push or a pull. It is measured in <b>newtons (N)</b> and has both size and direction (it is a <b>vector</b>).</p>
+   <p><b>Contact forces</b> act when objects touch: friction, applied force, tension, normal force. <b>Non-contact forces</b> act at a distance: gravitational, magnetic and electrostatic forces.</p>
+   <p><b>Weight</b> is the gravitational force of the Earth on an object: <span class="formula">w = m g</span>. Mass (kg) is the amount of matter and stays the same everywhere; weight (N) changes on the Moon.</p>
+   <p><b>Newton's first law:</b> an object stays at rest or keeps moving at constant velocity unless a resultant force acts on it (inertia — why you wear a seatbelt).<br>
+   <b>Newton's second law:</b> a resultant force causes acceleration: <span class="formula">F<sub>net</sub> = m a</span><br>
+   <b>Newton's third law:</b> when object A pushes on object B, B pushes back on A with an equal force in the opposite direction.</p>
+   <p><span class="formula">average speed = distance ÷ time</span></p>`,
+   terms:[['Force','A push or pull, measured in newtons (N).'],['Friction','A force that opposes motion between surfaces in contact.'],['Weight','The gravitational force on an object, w = mg.'],['Inertia','The tendency of an object to resist a change in its motion.'],['Acceleration','The rate of change of velocity, in m·s⁻².']],
+   example:{ q:'A minibus taxi of mass 1 200 kg accelerates at 2 m·s⁻². What resultant force acts on it?',
+     a:'<p>F<sub>net</sub> = m a = 1 200 × 2 = <b>2 400 N</b> in the direction of motion.</p>' },
+   life:'When a taxi brakes suddenly, passengers lurch forward. Their bodies keep moving because of inertia (Newton\'s first law) — the seatbelt supplies the force needed to stop them safely.',
+   check:{ q:'What is the weight of a 50 kg learner on Earth?', a:'w = m g = 50 × 9,8 = <b>490 N</b>.' } },
+ { title:'Waves, sound and light', img:'img/p_waves.jpg', alt:'Ripple tray of water showing circular waves next to a tuning fork',
+   blurb:'Transverse and longitudinal waves, the wave equation, sound and the behaviour of light.',
+   outcomes:['Describe transverse and longitudinal waves','Label amplitude, wavelength, crest and trough','Use the wave equation v = f λ','Explain reflection, refraction and dispersion of light'],
+   html:`<p>A <b>wave</b> transfers energy from one place to another without transferring matter.</p>
+   <p>In a <b>transverse wave</b> the particles move at right angles to the direction of the wave (water ripples, light). In a <b>longitudinal wave</b> the particles move parallel to the wave, forming compressions and rarefactions (sound).</p>
+   <svg viewBox="0 0 620 170" role="img" aria-label="Transverse wave showing crest, trough, amplitude and wavelength" style="width:100%;max-width:620px;background:#fff;border:1px solid var(--line);border-radius:12px;margin:8px 0">
+     <line x1="20" y1="85" x2="600" y2="85" stroke="#c9c2d8" stroke-dasharray="4 4"/>
+     <path d="M20 85 Q 72 15 125 85 T 230 85 T 335 85 T 440 85 T 545 85" fill="none" stroke="#3b5bdb" stroke-width="3"/>
+     <line x1="72" y1="50" x2="282" y2="50" stroke="#1e1a2b" marker-end="url(#a)" marker-start="url(#a)"/>
+     <text x="177" y="44" text-anchor="middle" font-size="13">wavelength λ</text>
+     <line x1="492" y1="85" x2="492" y2="122" stroke="#e8590c" stroke-width="2"/><text x="500" y="112" font-size="13" fill="#e8590c">amplitude</text>
+     <text x="72" y="160" text-anchor="middle" font-size="13" fill="#5d5670">crest ↑ above · trough ↓ below</text>
+     <defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>
+   </svg>
+   <p><span class="formula">v = f λ</span> &nbsp; <span class="formula">T = 1 ÷ f</span> — speed (m·s⁻¹) = frequency (Hz) × wavelength (m); period T in seconds.</p>
+   <p><b>Sound</b> needs a medium (solid, liquid or gas) and travels at about 340 m·s⁻¹ in air. Higher frequency = higher pitch; larger amplitude = louder.<br>
+   <b>Light</b> does not need a medium and travels at 3 × 10⁸ m·s⁻¹ in a vacuum. Light <b>reflects</b> off mirrors, <b>refracts</b> (bends) when it passes from one medium into another, and a prism <b>disperses</b> white light into the colours of the spectrum.</p>`,
+   terms:[['Amplitude','The maximum distance a particle moves from its rest position.'],['Wavelength (λ)','The distance between two consecutive crests, in metres.'],['Frequency (f)','The number of waves per second, in hertz (Hz).'],['Refraction','The bending of light as it changes speed entering a new medium.'],['Dispersion','Splitting of white light into its colours by a prism.']],
+   example:{ q:'A sound wave has a frequency of 170 Hz and travels at 340 m·s⁻¹. Calculate its wavelength.',
+     a:'<p>λ = v ÷ f = 340 ÷ 170 = <b>2 m</b></p>' },
+   life:'You see lightning before you hear thunder because light travels almost a million times faster than sound. Count the seconds between the flash and the bang and divide by 3 to estimate the distance to the storm in kilometres.',
+   check:{ q:'Why can astronauts on the Moon not hear each other without radios?', a:'There is no air on the Moon, and <b>sound needs a medium</b> to travel. Radio waves are electromagnetic waves, which can travel through a vacuum.' } }
+ ],
+ quiz:[
+  {q:'What is the SI unit of energy?',o:['Watt','Newton','Joule','Volt'],a:2,why:'Energy is measured in joules (J).'},
+  {q:'A stretched rubber band stores which type of energy?',o:['Kinetic','Elastic potential','Thermal','Sound'],a:1,why:'Changing an object\'s shape stores elastic potential energy.'},
+  {q:'A 1 kg ball is lifted 10 m. Its gain in potential energy is (g = 9,8 m·s⁻²):',o:['9,8 J','10 J','98 J','980 J'],a:2,why:'Ep = mgh = 1 × 9,8 × 10 = 98 J.'},
+  {q:'Which energy source is renewable?',o:['Coal','Natural gas','Wind','Uranium'],a:2,why:'Wind is naturally replaced and will not run out.'},
+  {q:'An ammeter must be connected…',o:['in series','in parallel','either way','across the battery only'],a:0,why:'Ammeters measure the current flowing through a component, so they go in series.'},
+  {q:'Using V = IR, a 2 A current through a 5 Ω resistor needs a potential difference of:',o:['2,5 V','7 V','10 V','0,4 V'],a:2,why:'V = 2 × 5 = 10 V.'},
+  {q:'Two identical bulbs in parallel compared with series (same battery) will be…',o:['dimmer','brighter','the same','off'],a:1,why:'In parallel each bulb gets the full battery voltage, so each is brighter.'},
+  {q:'Which is a non-contact force?',o:['Friction','Tension','Magnetic force','Normal force'],a:2,why:'Magnetic forces act at a distance without touching.'},
+  {q:'A resultant force of 30 N acts on a 6 kg trolley. Its acceleration is:',o:['5 m·s⁻²','180 m·s⁻²','0,2 m·s⁻²','36 m·s⁻²'],a:0,why:'a = F ÷ m = 30 ÷ 6 = 5 m·s⁻².'},
+  {q:'Sound is an example of a…',o:['transverse wave','longitudinal wave','electromagnetic wave','wave that travels in a vacuum'],a:1,why:'Sound consists of compressions and rarefactions — a longitudinal wave.'},
+  {q:'A wave has f = 50 Hz and λ = 4 m. Its speed is:',o:['12,5 m·s⁻¹','54 m·s⁻¹','200 m·s⁻¹','0,08 m·s⁻¹'],a:2,why:'v = fλ = 50 × 4 = 200 m·s⁻¹.'},
+  {q:'A prism splits white light into colours. This is called…',o:['reflection','dispersion','diffraction','absorption'],a:1,why:'Different colours refract by different amounts, spreading out: dispersion.'}
+ ],
+ cards:[['Energy','The ability to do work; unit joule (J).'],['Law of conservation of energy','Energy cannot be created or destroyed, only transferred or transformed.'],['Kinetic energy','Ek = ½mv² — energy of motion.'],['Gravitational potential energy','Ep = mgh — energy due to height.'],['Efficiency','Useful energy out ÷ energy in × 100%.'],['Current','Rate of flow of charge; ampere (A); ammeter in series.'],['Potential difference','Energy per unit charge; volt (V); voltmeter in parallel.'],['Resistance','Opposition to current; ohm (Ω).'],['Ohm\'s law','V = I × R'],['Series circuit','One path; same current; resistances add.'],['Parallel circuit','Several branches; same voltage; currents add.'],['Force','A push or pull; newton (N).'],['Weight','w = mg; the pull of gravity on a mass.'],['Newton\'s 1st law','No resultant force → no change in motion (inertia).'],['Newton\'s 2nd law','Fnet = ma'],['Newton\'s 3rd law','Every action force has an equal and opposite reaction force.'],['Transverse wave','Particles vibrate at right angles to the wave direction.'],['Longitudinal wave','Particles vibrate parallel to the wave direction.'],['Wave equation','v = f λ'],['Refraction','Bending of light when it changes speed between media.']],
+ resources:[
+  {tag:'Simulations',title:'PhET Interactive Simulations',url:'https://phet.colorado.edu/',desc:'Free University of Colorado simulations: circuits, forces, energy skate park, waves.'},
+  {tag:'Simulations',title:'oPhysics',url:'https://ophysics.com/',desc:'Interactive physics simulations for kinematics, forces, waves and optics.'},
+  {tag:'Simulations',title:'The Physics Classroom Interactives',url:'https://www.physicsclassroom.com/physics-interactives',desc:'Guided interactives with worksheets for each topic.'},
+  {tag:'Simulations',title:'myPhysicsLab',url:'https://www.myphysicslab.com/',desc:'Realistic physics engines: pendulums, springs, collisions.'},
+  {tag:'Simulations',title:'CK-12 Physics Simulations',url:'https://interactives.ck12.org/simulations/physics.html',desc:'Story-based simulations with built-in questions.'},
+  {tag:'Videos',title:'J & B Science on YouTube',url:'https://www.youtube.com/channel/UCNyirVtMfxVchQP3rCGp_Ow',desc:'Our own video lessons and demonstrations.'}
+ ],
+ initLabs(el){
+  el.innerHTML = `<div class="kicker">Interactive labs</div><h2>Try it yourself</h2><p style="color:var(--muted)">Move the sliders and watch what happens. Each lab matches a lesson.</p>
+  <div class="lab"><h3>⚡ Circuit lab — series vs parallel</h3>
+    <div class="seg" role="group" aria-label="Circuit type"><button id="cs" aria-pressed="true">Series</button><button id="cp" aria-pressed="false">Parallel</button></div>
+    <div class="controls">
+      <label>Battery voltage <output id="vV">6 V</output><input id="v" type="range" min="1.5" max="12" step="1.5" value="6"></label>
+      <label>Bulb 1 resistance <output id="r1V">6 Ω</output><input id="r1" type="range" min="1" max="20" value="6"></label>
+      <label>Bulb 2 resistance <output id="r2V">3 Ω</output><input id="r2" type="range" min="1" max="20" value="3"></label>
+    </div>
+    <svg id="csvg" viewBox="0 0 560 220" style="width:100%;max-width:560px" role="img" aria-label="Circuit with two bulbs whose brightness changes"></svg>
+    <div class="readout" id="cout" aria-live="polite"></div></div>
+  <div class="lab"><h3>🌊 Wave explorer</h3>
+    <div class="controls">
+      <label>Frequency <output id="fV">2 Hz</output><input id="wf" type="range" min="0.5" max="5" step="0.5" value="2"></label>
+      <label>Amplitude <output id="aV">40</output><input id="wa" type="range" min="10" max="70" value="40"></label>
+      <label>Wave speed <output id="sV">4 m/s</output><input id="ws" type="range" min="1" max="8" value="4"></label>
+    </div>
+    <canvas id="wc" width="900" height="200" style="width:100%;background:#fbfaff;border-radius:10px;border:1px solid var(--line)" aria-label="Animated transverse wave"></canvas>
+    <div class="readout" id="wout" aria-live="polite"></div></div>
+  <div class="lab"><h3>🎢 Energy drop — potential to kinetic</h3>
+    <div class="controls">
+      <label>Mass <output id="mV">2 kg</output><input id="em" type="range" min="1" max="20" value="2"></label>
+      <label>Drop height <output id="hV">5 m</output><input id="eh" type="range" min="1" max="20" value="5"></label>
+    </div>
+    <svg id="esvg" viewBox="0 0 560 160" style="width:100%;max-width:560px" role="img" aria-label="Energy bar chart"></svg>
+    <div class="readout" id="eout" aria-live="polite"></div></div>`;
+  const q=s=>el.querySelector(s); let mode='series';
+  const f2=n=>(Math.round(n*100)/100).toString().replace('.',',');
+  function circuit(){
+    const V=+q('#v').value, R1=+q('#r1').value, R2=+q('#r2').value;
+    q('#vV').textContent=f2(V)+' V'; q('#r1V').textContent=R1+' Ω'; q('#r2V').textContent=R2+' Ω';
+    let Rt,I1,I2,V1,V2;
+    if(mode==='series'){Rt=R1+R2;I1=I2=V/Rt;V1=I1*R1;V2=I2*R2;} else {Rt=1/(1/R1+1/R2);V1=V2=V;I1=V/R1;I2=V/R2;}
+    const P1=V1*I1,P2=V2*I2, g=p=>Math.min(1,p/18);
+    const bulb=(x,y,p,l,I)=>`<circle cx="${x}" cy="${y}" r="${16+22*g(p)}" fill="rgba(255,200,60,${0.15+0.55*g(p)})"/><circle cx="${x}" cy="${y}" r="15" fill="rgb(255,${200+55*g(p)|0},${60+120*g(p)|0})" stroke="#1e1a2b" stroke-width="2"/><text x="${x}" y="${y+42}" text-anchor="middle" font-size="12">${l}: ${f2(I)} A</text>`;
+    const w='stroke="#1e1a2b" stroke-width="3" fill="none"';
+    q('#csvg').innerHTML = mode==='series'
+      ? `<path d="M60 40 H500 V180 H60 Z" ${w}/><rect x="255" y="168" width="50" height="24" fill="#fff"/><line x1="270" y1="166" x2="270" y2="194" stroke="#1e1a2b" stroke-width="4"/><line x1="290" y1="172" x2="290" y2="188" stroke="#1e1a2b" stroke-width="3"/><text x="280" y="212" text-anchor="middle" font-size="12">${f2(V)} V</text>${bulb(200,40,P1,'Bulb 1',I1)}${bulb(360,40,P2,'Bulb 2',I2)}`
+      : `<path d="M60 30 H500 V180 H60 Z" ${w}/><path d="M150 30 V105 H410 V30" ${w}/><rect x="255" y="168" width="50" height="24" fill="#fff"/><line x1="270" y1="166" x2="270" y2="194" stroke="#1e1a2b" stroke-width="4"/><line x1="290" y1="172" x2="290" y2="188" stroke="#1e1a2b" stroke-width="3"/><text x="280" y="212" text-anchor="middle" font-size="12">${f2(V)} V</text>${bulb(280,30,P1,'Bulb 1',I1)}${bulb(280,105,P2,'Bulb 2',I2)}`;
+    q('#cout').innerHTML=`<div>Total resistance<b>${f2(Rt)} Ω</b></div><div>Total current<b>${f2(V/Rt)} A</b></div><div>Voltage across bulb 1 / 2<b>${f2(V1)} V / ${f2(V2)} V</b></div><div>Power bulb 1 / 2<b>${f2(P1)} W / ${f2(P2)} W</b></div>`;
+  }
+  ['#v','#r1','#r2'].forEach(s=>q(s).oninput=circuit);
+  q('#cs').onclick=()=>{mode='series';q('#cs').setAttribute('aria-pressed',true);q('#cp').setAttribute('aria-pressed',false);circuit();};
+  q('#cp').onclick=()=>{mode='parallel';q('#cp').setAttribute('aria-pressed',true);q('#cs').setAttribute('aria-pressed',false);circuit();};
+  circuit();
+  const c=q('#wc'),x=c.getContext('2d'); let t0=performance.now();
+  function wave(now){
+    const f=+q('#wf').value,A=+q('#wa').value,v=+q('#ws').value,lam=v/f, pxm=100, t=(now-t0)/1000;
+    q('#fV').textContent=f2(f)+' Hz';q('#aV').textContent=A;q('#sV').textContent=v+' m/s';
+    x.clearRect(0,0,900,200); x.strokeStyle='#ddd6ea'; x.setLineDash([5,5]); x.beginPath(); x.moveTo(0,100); x.lineTo(900,100); x.stroke(); x.setLineDash([]);
+    x.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--accent'); x.lineWidth=3; x.beginPath();
+    for(let px=0;px<=900;px+=3){const m=px/pxm; const y=100-A*Math.sin(2*Math.PI*(m/lam - f*t)); px?x.lineTo(px,y):x.moveTo(px,y);} x.stroke();
+    x.fillStyle='#e8590c'; const py=100-A*Math.sin(2*Math.PI*(4.5/lam - f*t)); x.beginPath(); x.arc(450,py,7,0,7); x.fill();
+    x.fillStyle='#5d5670'; x.font='13px Inter'; x.fillText('1 m',8,190); x.fillRect(8,175,100,3);
+    q('#wout').innerHTML=`<div>Wavelength λ = v ÷ f<b>${f2(lam)} m</b></div><div>Period T = 1 ÷ f<b>${f2(1/f)} s</b></div><div>Orange dot<b>moves up and down only</b></div>`;
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(wave);
+  }
+  requestAnimationFrame(wave);
+  function energy(){
+    const m=+q('#em').value,h=+q('#eh').value,Ep=m*9.8*h,v=Math.sqrt(2*9.8*h);
+    q('#mV').textContent=m+' kg';q('#hV').textContent=h+' m';
+    const s=Ep/4000*380;
+    q('#esvg').innerHTML=`<text x="0" y="40" font-size="13">At the top (Ep)</text><rect x="130" y="24" width="${Math.max(4,s)}" height="26" rx="6" fill="#6b3fa8"/><text x="${140+s}" y="42" font-size="13">${f2(Ep)} J</text>
+      <text x="0" y="100" font-size="13">At the bottom (Ek)</text><rect x="130" y="84" width="${Math.max(4,s)}" height="26" rx="6" fill="#e8590c"/><text x="${140+s}" y="102" font-size="13">${f2(Ep)} J</text>
+      <text x="0" y="148" font-size="12" fill="#5d5670">Ignoring air friction, all the potential energy becomes kinetic energy.</text>`;
+    q('#eout').innerHTML=`<div>Ep = mgh<b>${f2(Ep)} J</b></div><div>Speed at bottom v = √(2gh)<b>${f2(v)} m/s</b></div><div>≈ speed<b>${f2(v*3.6)} km/h</b></div>`;
+  }
+  ['#em','#eh'].forEach(s=>q(s).oninput=energy); energy();
+ }
+};
+</script>
+<script src="assets/learn.js"></script>
+</body></html>
