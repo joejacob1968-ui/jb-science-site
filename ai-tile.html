@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>J &amp; B Science – AI assistance</title>
+<style>
+  html,body{margin:0;height:100%;background:transparent;overflow:hidden}
+  body{display:flex;align-items:center;justify-content:center;padding:6px;box-sizing:border-box}
+  .tile{position:relative;width:100%;height:100%;border-radius:14px;overflow:hidden;background:#06141f;
+        box-shadow:0 8px 24px rgba(10,30,60,.35),0 0 0 1px rgba(255,255,255,.08);transition:transform .35s ease,box-shadow .35s ease}
+  .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:63% 45%;animation:kb 16s ease-in-out infinite alternate}
+  canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+  .glow{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen;filter:blur(4px);transform:translate(-50%,-50%)}
+  .chip{left:64%;top:42%;width:22%;height:36%;background:radial-gradient(circle,rgba(150,240,255,.85),rgba(80,200,255,0) 68%);animation:pulse 2.4s ease-in-out infinite}
+  .palm{left:63%;top:65%;width:20%;height:22%;background:radial-gradient(circle,rgba(255,200,120,.95),rgba(255,140,40,0) 70%);animation:pulse 3.2s ease-in-out infinite -1s}
+  .ring{position:absolute;left:64%;top:42%;width:8%;aspect-ratio:1;border:2px solid rgba(160,240,255,.8);border-radius:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;animation:ripple 3s ease-out infinite;pointer-events:none}
+  .ring.r2{animation-delay:1.5s}
+  .sweep{position:absolute;inset:-20%;pointer-events:none;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.16) 50%,transparent 58%);transform:translateX(-120%);animation:sweep 8s ease-in-out infinite}
+  .edge{position:absolute;inset:0;border-radius:14px;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+  .tile:hover{box-shadow:0 14px 34px rgba(10,30,60,.5),0 0 22px rgba(120,220,255,.5),0 0 0 1px rgba(255,255,255,.25)}
+  @keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.12)}}
+  @keyframes pulse{0%,100%{opacity:.45;transform:translate(-50%,-50%) scale(.85)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}}
+  @keyframes ripple{0%{opacity:.9;transform:translate(-50%,-50%) scale(.6)}100%{opacity:0;transform:translate(-50%,-50%) scale(4.2)}}
+  @keyframes sweep{0%,60%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="tile" id="t">
+  <img src="img/ab_ai.jpg" alt="A glowing AI chip with circuit lines floating above an open hand">
+  <div class="glow palm"></div><div class="glow chip"></div>
+  <div class="ring"></div><div class="ring r2"></div>
+  <canvas id="c"></canvas>
+  <div class="sweep"></div><div class="edge"></div>
+</div>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const c = document.getElementById('c'), x = c.getContext('2d');
+  let W, H, d;
+  const fit = () => { d = Math.min(devicePixelRatio||1,2); W = c.width = c.clientWidth*d; H = c.height = c.clientHeight*d; };
+  fit(); addEventListener('resize', fit);
+  const CX = .64, CY = .42, PX = .63, PY = .64;
+  const P = [];
+  const spark = () => { // data pulse travelling out from the chip along a circuit direction
+    const a = (Math.round(Math.random()*16)/16)*Math.PI*2;
+    return {k:'s', a, r:.05, v:.0025+Math.random()*.003, max:.16+Math.random()*.1, col: Math.random()<.7?'150,240,255':'255,210,140'};
+  };
+  const rise = () => ({k:'r', x:PX+(Math.random()-.5)*.08, y:PY, vy:.0015+Math.random()*.002, ph:Math.random()*6.28});
+  const dust = () => ({k:'d', x:Math.random(), y:Math.random(), vx:(Math.random()-.5)*.0004, vy:-.0002-Math.random()*.0004, ph:Math.random()*6.28, r:.6+Math.random()*1.6});
+  for (let i=0;i<18;i++) P.push(spark());
+  for (let i=0;i<10;i++) P.push(rise());
+  for (let i=0;i<26;i++) P.push(dust());
+  P.forEach(p=>{ if(p.k==='s') p.r = .05+Math.random()*(p.max-.05); if(p.k==='r') p.y = PY-Math.random()*(PY-CY); });
+  const dot = (px,py,R,col,a) => { const g=x.createRadialGradient(px,py,0,px,py,R); g.addColorStop(0,`rgba(${col},${a})`); g.addColorStop(1,`rgba(${col},0)`); x.fillStyle=g; x.beginPath(); x.arc(px,py,R,0,6.283); x.fill(); };
+  let t0 = performance.now();
+  const frame = now => {
+    const dt = Math.min((now-t0)/16.7,3); t0 = now; x.clearRect(0,0,W,H);
+    const S = Math.min(W,H*1.78);
+    for (let i=0;i<P.length;i++) {
+      const p = P[i];
+      if (p.k==='s') {
+        p.r += p.v*dt; if (p.r>p.max) { P[i]=spark(); continue; }
+        const f = 1-(p.r-.05)/(p.max-.05);
+        const px = (CX*W)+Math.cos(p.a)*p.r*S, py = (CY*H)+Math.sin(p.a)*p.r*S*.9;
+        x.strokeStyle=`rgba(${p.col},${.35*f})`; x.lineWidth=1.2*d; x.beginPath();
+        x.moveTo((CX*W)+Math.cos(p.a)*(p.r-.03)*S,(CY*H)+Math.sin(p.a)*(p.r-.03)*S*.9); x.lineTo(px,py); x.stroke();
+        dot(px,py,3.2*d,p.col,.95*f);
+      } else if (p.k==='r') {
+        p.y -= p.vy*dt; p.ph += .08*dt; if (p.y<CY+.06) { P[i]=rise(); continue; }
+        dot((p.x+Math.sin(p.ph)*.006)*W,p.y*H,2.6*d,'255,215,150',.85);
+      } else {
+        p.x+=p.vx*dt; p.y+=p.vy*dt; p.ph+=.03*dt; if(p.y<-.02){p.y=1.02;p.x=Math.random();}
+        dot(p.x*W,p.y*H,p.r*2.2*d,'140,220,255',.25+.35*Math.sin(p.ph)**2);
+      }
+    }
+    requestAnimationFrame(frame);
+  };
+  if (!reduce) requestAnimationFrame(frame);
+  const t = document.getElementById('t');
+  t.addEventListener('pointermove', e => { const r=t.getBoundingClientRect(), dx=(e.clientX-r.left)/r.width-.5, dy=(e.clientY-r.top)/r.height-.5;
+    t.style.transform=`perspective(800px) rotateY(${dx*8}deg) rotateX(${-dy*8}deg) scale(1.02)`; });
+  t.addEventListener('pointerleave', () => { t.style.transform=''; });
+})();
+</script>
+</body>
+</html>
