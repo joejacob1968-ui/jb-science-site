@@ -21,7 +21,7 @@
      background:linear-gradient(100deg,transparent 0%,transparent 40%,#ffd34d 45%,#fff3c4 50%,#6ec6ff 55%,transparent 62%,transparent 100%);
      background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;
      animation:shine 7s ease-in-out 2.2s infinite}
-  h1 span{display:inline-block;opacity:0;transform:translateY(18px) scale(.96);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards}
+  h1 > span{display:inline-block;opacity:0;transform:translateY(18px) scale(.96);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards}
   p{margin:14px 0 0;font-size:clamp(13px,1.9vw,21px);font-weight:400;color:#f4ecff;opacity:0;transform:translateY(8px);
     animation:fade .9s ease 1.3s forwards;text-shadow:0 1px 8px rgba(40,0,80,.35)}
   .atom{width:clamp(30px,4.6vw,52px);height:clamp(30px,4.6vw,52px);flex:none;opacity:0;animation:fade .9s ease 1s forwards}
@@ -58,7 +58,11 @@
   a.ilink:hover,a.ilink:focus-visible{transform:scale(1.15);filter:drop-shadow(0 0 10px rgba(255,230,160,.85))}
   @media (max-width:520px){a.ilink{display:none}}
   @media (prefers-reduced-motion:reduce){*,h1::after{animation:none!important}h1 span,p,.atom{opacity:1;transform:none}}
+  h1.has-brand::after{display:none}
+  h1 .brand-w{margin-left:.12em}
+  h1 .brand-w .jb3d{font-size:1.08em}
 </style>
+<script src="assets/brand3d.js"></script>
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -137,13 +141,23 @@
     });
   })();
   t.dataset.t = T; t.setAttribute('aria-label', T); document.title = T;
-  T.split(' ').forEach((w, i, a) => {
+  const BR = /J\s*&\s*B\s+Sciences?/;
+  const parts = BR.test(T) ? [T.slice(0, T.search(BR)), T.match(BR)[0], T.slice(T.search(BR) + T.match(BR)[0].length)] : [T, '', ''];
+  let wi = 0;
+  const addWords = str => str.split(' ').filter(Boolean).forEach(w => {
     const s = document.createElement('span');
     s.textContent = w; s.setAttribute('aria-hidden','true');
-    s.style.animationDelay = (0.15 + i * 0.14) + 's';
-    t.appendChild(s);
-    if (i < a.length - 1) t.appendChild(document.createTextNode(' '));
+    s.style.animationDelay = (0.15 + wi++ * 0.14) + 's';
+    t.appendChild(s); t.appendChild(document.createTextNode(' '));
   });
+  addWords(parts[0]);
+  if (parts[1] && window.JB3D) {
+    t.classList.add('has-brand');
+    const s = document.createElement('span'); s.className = 'brand-w'; s.setAttribute('aria-hidden','true');
+    s.style.animationDelay = (0.15 + wi++ * 0.14) + 's';
+    s.appendChild(JB3D.build(parts[1])); t.appendChild(s); t.appendChild(document.createTextNode(' '));
+  } else addWords(parts[1]);
+  addWords(parts[2]);
   // Background: drifting glowing particles linked like molecules
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const c = document.getElementById('c'), x = c.getContext('2d');

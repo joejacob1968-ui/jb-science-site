@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@900&display=swap" rel="stylesheet">
+<script src="assets/brand3d.js"></script>
+<style>
+html,body{margin:0;height:100%;background:transparent;font-family:Lato,sans-serif}
+body{display:flex;align-items:center;justify-content:center}
+a{font-size:clamp(28px,7vw,64px);font-weight:900;text-decoration:none;color:#fff;padding:.25em .6em;border-radius:.5em;background:linear-gradient(135deg,#814793,#4b2266);box-shadow:0 10px 30px rgba(60,20,90,.35);transition:transform .25s}
+a:hover{transform:translateY(-3px) scale(1.03)}
+.go{display:inline-block;margin-left:.35em;font-size:.6em;vertical-align:middle;color:#9fe8ff;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+</style></head><body>
+<a id="a" target="_blank" rel="noopener"></a>
+<script>
+const q=new URLSearchParams(location.search),a=document.getElementById('a');
+a.href=q.get('l')||'https://www.youtube.com/channel/UCNyirVtMfxVchQP3rCGp_Ow';
+a.textContent=q.get('t')||'J & B Science';
+const g=document.createElement('span');g.className='go';g.textContent='\u25B6';a.appendChild(g);
+</script></body></html>
