@@ -36,6 +36,12 @@
   @keyframes spin{to{transform:rotate(360deg)}}
   @keyframes pulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.25);opacity:1}}
   @media (max-width:520px){.atom{display:none}}
+  .dna{width:clamp(26px,3.6vw,40px);height:clamp(48px,6.6vw,74px);flex:none;opacity:0;animation:fade .9s ease 1s forwards}
+  .dna .rung{transform-box:fill-box;transform-origin:center;animation:twist 2.4s ease-in-out infinite}
+  .dna .b{animation:twistb 2.4s ease-in-out infinite}
+  @keyframes twist{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
+  @media (max-width:520px){.dna{display:none}}
+
   @media (prefers-reduced-motion:reduce){*,h1::after{animation:none!important}h1 span,p,.atom{opacity:1;transform:none}}
 </style>
 </head>
@@ -67,6 +73,17 @@
   const q = new URLSearchParams(location.search);
   const T = q.get('t') || 'Welcome to J & B Science';
   if (q.get('s')) document.querySelector('p').textContent = q.get('s');
+  if (q.get('i') === 'dna') {
+    const rungs = Array.from({length: 9}, (_, k) => {
+      const y = 6 + k * 8, d = (-k * 0.27).toFixed(2), c = ['#9fe8ff','#ffd28a','#ff9be0','#b8f5c4'][k % 4];
+      return `<g class="rung" style="animation-delay:${d}s"><line x1="-11" y1="${y}" x2="11" y2="${y}" stroke="#e7d4ff" stroke-width="1.4" opacity=".75"/><circle cx="-11" cy="${y}" r="2.6" fill="${c}"/><circle cx="11" cy="${y}" r="2.6" fill="#fff"/></g>`;
+    }).join('');
+    document.querySelectorAll('svg.atom').forEach(s => {
+      const n = document.createElementNS('http://www.w3.org/2000/svg','svg');
+      n.setAttribute('class','dna'); n.setAttribute('viewBox','-14 0 28 76'); n.setAttribute('aria-hidden','true');
+      n.innerHTML = rungs; s.replaceWith(n);
+    });
+  }
   t.dataset.t = T; t.setAttribute('aria-label', T); document.title = T;
   T.split(' ').forEach((w, i, a) => {
     const s = document.createElement('span');
