@@ -108,5 +108,20 @@
   });
 })();
 </script>
+<style>a.tlink{display:contents;color:inherit;text-decoration:none;cursor:pointer}a.tlink .tile{cursor:pointer}a.tlink:focus-visible .tile{outline:3px solid #ffd34d;outline-offset:3px}</style>
+<script>
+(() => {
+  const B = 'https://www.uncoverscience.co.za/home/';
+  const q = new URLSearchParams(location.search);
+  const MAP = {physics:[B+'physics','Physics'], chemistry:[B+'chemistry','Chemistry'], life:[B+'life-sciences','Life Sciences'], about:[B+'all-about-us','All about us']};
+  document.querySelectorAll('.tile').forEach(t => {
+    const L = MAP[t.dataset.kind]; if (!L) return;
+    const a = document.createElement('a');
+    a.className = 'tlink'; a.href = L[0]; a.target = '_blank'; a.rel = 'noopener';
+    a.title = 'Open ' + L[1]; a.setAttribute('aria-label', 'Open ' + L[1]);
+    t.parentNode.insertBefore(a, t); a.appendChild(t);
+  });
+})();
+</script>
 </body>
 </html>

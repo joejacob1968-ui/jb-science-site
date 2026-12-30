@@ -27,7 +27,7 @@
 </style>
 </head>
 <body>
-<div class="tile" id="t">
+<div class="tile" id="t" data-kind="ai">
   <img src="img/ab_ai.jpg" alt="A glowing AI chip with circuit lines floating above an open hand">
   <div class="glow palm"></div><div class="glow chip"></div>
   <div class="ring"></div><div class="ring r2"></div>
@@ -84,5 +84,7 @@
   t.addEventListener('pointerleave', () => { t.style.transform=''; });
 })();
 </script>
+<style>a.tlink{display:contents;color:inherit;text-decoration:none}a.tlink .tile{cursor:pointer}</style>
+<script>(() => {const t=document.querySelector('.tile');const a=document.createElement('a');a.className='tlink';a.href='https://www.uncoverscience.co.za/home/all-about-us/contact-us';a.target='_blank';a.rel='noopener';a.title='Request AI assistance';a.setAttribute('aria-label','Request AI assistance');t.parentNode.insertBefore(a,t);a.appendChild(t);})();</script>
 </body>
 </html>
