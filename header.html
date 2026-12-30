@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!--sec--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lnkEeBN3Rt+4XvqaJE5U7npIHQPg8rP4guTm3TXmjAA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' https:; frame-src https:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><!--/sec-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Welcome to J &amp; B Science</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -90,8 +91,8 @@
   // Title: words rise in one after another
   const t = document.getElementById('t');
   const q = new URLSearchParams(location.search);
-  const T = q.get('t') || 'Welcome to J & B Science';
-  if (q.get('s')) document.querySelector('p').textContent = q.get('s');
+  const T = (q.get('t') || 'Welcome to J & B Science').slice(0, 90);
+  if (q.get('s')) document.querySelector('p').textContent = q.get('s').slice(0, 200);
   if (q.get('i') === 'dna') {
     const rungs = Array.from({length: 9}, (_, k) => {
       const y = 6 + k * 8, d = (-k * 0.27).toFixed(2), c = ['#9fe8ff','#ffd28a','#ff9be0','#b8f5c4'][k % 4];
@@ -132,7 +133,8 @@
       mic: [B + 'all-about-us/listen-to-our-podcasts', 'Podcasts'],
       mail: [B + 'all-about-us/contact-us', 'Contact us']
     }[kind];
-    if (q.get('l')) L[0] = q.get('l');
+    if (q.get('l')) L[0] = safeLink(q.get('l'), L[0]);
+    function safeLink(u,fb){try{const x=new URL(u,location.href);return x.protocol==='https:'&&/(^|\.)(uncoverscience\.co\.za|youtube\.com|spotify\.com)$/.test(x.hostname)?x.href:fb}catch(e){return fb}}
     document.querySelectorAll('.row > svg').forEach(s => {
       const a = document.createElement('a');
       a.className = 'ilink'; a.href = L[0]; a.title = 'Go to ' + L[1]; a.setAttribute('aria-label', 'Go to ' + L[1]);

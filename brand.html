@@ -1,4 +1,5 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html><head><meta charset="utf-8">
+<!--sec--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8KedXR6GZOlOI/mTwUJRRsJWmeaiR5pZ6SiRvJAuNXM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' https:; frame-src https:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><!--/sec--><meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@900&display=swap" rel="stylesheet">
 <script src="assets/brand3d.js"></script>
 <style>
@@ -13,7 +14,9 @@ a:hover{transform:translateY(-3px) scale(1.03)}
 <a id="a" target="_blank" rel="noopener"></a>
 <script>
 const q=new URLSearchParams(location.search),a=document.getElementById('a');
-a.href=q.get('l')||'https://www.youtube.com/channel/UCNyirVtMfxVchQP3rCGp_Ow';
-a.textContent=q.get('t')||'J & B Science';
+function safeLink(u,fb){try{const x=new URL(u,location.href);return x.protocol==='https:'&&/(^|\.)(uncoverscience\.co\.za|youtube\.com|spotify\.com)$/.test(x.hostname)?x.href:fb}catch(e){return fb}}
+const YT='https://www.youtube.com/channel/UCNyirVtMfxVchQP3rCGp_Ow';
+a.href=safeLink(q.get('l')||YT,YT);
+a.textContent=(q.get('t')||'J & B Science').slice(0,60);
 const g=document.createElement('span');g.className='go';g.textContent='\u25B6';a.appendChild(g);
 </script></body></html>
