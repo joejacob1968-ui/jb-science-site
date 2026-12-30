@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>J & B Science</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0b0618;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#fff}
+#bg{position:fixed;inset:0;background:radial-gradient(120% 90% at 70% 40%,#3a1d6e 0%,#1a0d38 45%,#0b0618 100%)}
+canvas{position:fixed;inset:0;display:block}
+.copy::after{content:"";position:fixed;inset:0;background:linear-gradient(90deg,rgba(9,5,26,.7),rgba(9,5,26,.25) 45%,transparent 65%);z-index:-1}
+.copy{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(20px,6vw,80px);max-width:720px;pointer-events:none}
+.kicker{font:600 .8rem Inter;letter-spacing:.18em;text-transform:uppercase;color:#ffd8a8;opacity:0;animation:up .9s .2s forwards}
+h1{font:800 clamp(2.4rem,7vw,5rem)/1.02 Poppins;margin:.35em 0 .3em;letter-spacing:-.02em;opacity:0;animation:up .9s .35s forwards;text-shadow:0 6px 40px rgba(120,60,220,.55)}
+h1 span{background:linear-gradient(90deg,#ffd8a8,#f3b5ff 55%,#9ec5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+p.lead{font-size:clamp(1rem,1.8vw,1.2rem);line-height:1.6;color:#e6dcff;max-width:34em;opacity:0;animation:up .9s .5s forwards}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;opacity:0;animation:up .9s .65s forwards}
+.chips span{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);font:500 .9rem Inter}
+.chips b{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.hint{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:2;font:500 .8rem Inter;color:#cbb8ff;opacity:.8;letter-spacing:.08em}
+.hint i{display:block;width:2px;height:22px;margin:6px auto 0;background:linear-gradient(#cbb8ff,transparent);animation:drip 1.8s infinite}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:640px){.copy{justify-content:flex-end;padding-bottom:70px}.copy::before{content:"";position:fixed;inset:40% 0 0;background:linear-gradient(transparent,rgba(11,6,24,.85));z-index:-1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div id="bg"></div>
+<main class="copy">
+  <div class="kicker">Natural Sciences · Grades 7–12</div>
+  <h1>Explore science<br>in <span>three dimensions</span></h1>
+  <p class="lead">Lessons, virtual labs and videos in physics, chemistry and the life sciences, connected to the world you live in.</p>
+  <div class="chips"><span><b style="background:#7aa2ff"></b>Physics</span><span><b style="background:#3fd0c9"></b>Chemistry</span><span><b style="background:#7be38f"></b>Life Sciences</span></div>
+</main>
+<div class="hint">SCROLL TO EXPLORE<i></i></div>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+{ const c=document.createElement('canvas'); c.width=1024; c.height=640; const x=c.getContext('2d');
+  const g=x.createRadialGradient(700,280,20,600,320,760); g.addColorStop(0,'#4a2590'); g.addColorStop(.45,'#1f0f44'); g.addColorStop(1,'#09051a');
+  x.fillStyle=g; x.fillRect(0,0,1024,640); const tex=new THREE.CanvasTexture(c); tex.colorSpace=THREE.SRGBColorSpace; scene.background=tex; }
+scene.fog = new THREE.FogExp2(0x140a2c, 0.035);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(0, 0, 14);
+
+scene.add(new THREE.AmbientLight(0x6b4bb0, 0.5));
+const key = new THREE.DirectionalLight(0xfff0e0, 2.2); key.position.set(5, 6, 8); scene.add(key);
+const rim = new THREE.PointLight(0x9b6bff, 60, 40); rim.position.set(-6, -2, -4); scene.add(rim);
+const warm = new THREE.PointLight(0xffb070, 40, 30); warm.position.set(6, -3, 4); scene.add(warm);
+
+const world = new THREE.Group(); scene.add(world);
+const isMobile = innerWidth < 640;
+const anchorX = isMobile ? 0 : 4.2, anchorY = isMobile ? 2.2 : 0;
+
+/* --- Atom: glass nucleus + glowing electrons on tilted orbits --- */
+const atom = new THREE.Group(); atom.position.set(anchorX, anchorY, 0); world.add(atom);
+const protonMat = new THREE.MeshPhysicalMaterial({ color: 0xff6b6b, roughness: .25, metalness: .1, clearcoat: 1, clearcoatRoughness: .1 });
+const neutronMat = new THREE.MeshPhysicalMaterial({ color: 0xd9d4ee, roughness: .3, metalness: .2, clearcoat: 1 });
+const nb = new THREE.SphereGeometry(0.32, 32, 32);
+for (let i = 0; i < 14; i++) {
+  const m = new THREE.Mesh(nb, i % 2 ? protonMat : neutronMat);
+  const phi = Math.acos(1 - 2 * (i + .5) / 14), th = Math.PI * (1 + Math.sqrt(5)) * i;
+  m.position.setFromSphericalCoords(0.42, phi, th); atom.add(m);
+}
+const shell = new THREE.Mesh(new THREE.SphereGeometry(1.05, 64, 64), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transmission: 1, thickness: .6, roughness: .05, ior: 1.4, iridescence: .6, transparent: true, opacity: .9 }));
+atom.add(shell);
+const electrons = [];
+const orbitMat = new THREE.MeshBasicMaterial({ color: 0xb79bff, transparent: true, opacity: .35 });
+const eMat = new THREE.MeshBasicMaterial({ color: 0x9ec5ff });
+[[0, 0], [Math.PI / 3, .4], [-Math.PI / 3, -.4]].forEach(([rz, rx], i) => {
+  const g = new THREE.Group(); g.rotation.set(Math.PI / 2 + rx, 0, rz); atom.add(g);
+  g.add(new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.012, 8, 160), orbitMat));
+  const e = new THREE.Mesh(new THREE.SphereGeometry(0.11, 24, 24), eMat); g.add(e);
+  const glow = new THREE.PointLight(0x9ec5ff, 3, 3); e.add(glow);
+  electrons.push({ e, a: i * 2.1, s: 1.1 + i * .25 });
+});
+
+/* --- DNA double helix (back-left, adds depth) --- */
+const dna = new THREE.Group(); dna.position.set(isMobile ? -2.8 : 9.5, isMobile ? 3 : 0.5, isMobile ? -6 : -9); dna.rotation.z = isMobile ? 0.35 : -0.3; world.add(dna);
+const sA = new THREE.MeshPhysicalMaterial({ color: 0x3fd0c9, roughness: .2, clearcoat: 1, metalness: .1 });
+const sB = new THREE.MeshPhysicalMaterial({ color: 0xf3b5ff, roughness: .2, clearcoat: 1, metalness: .1 });
+const rung = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .4, transmission: .6, thickness: .3 });
+const ball = new THREE.SphereGeometry(0.2, 20, 20);
+for (let i = 0; i < 28; i++) {
+  const y = (i - 14) * 0.42, a = i * 0.55, r = 1.1;
+  const p1 = new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r), p2 = p1.clone().multiply(new THREE.Vector3(-1, 1, -1));
+  const b1 = new THREE.Mesh(ball, sA); b1.position.copy(p1); dna.add(b1);
+  const b2 = new THREE.Mesh(ball, sB); b2.position.copy(p2); dna.add(b2);
+  const c = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, r * 2, 8), rung);
+  c.position.set(0, y, 0); c.rotation.z = Math.PI / 2; c.rotation.y = -a; dna.add(c);
+}
+
+/* --- Floating molecules (water, CO2) at several depths --- */
+const O = new THREE.MeshPhysicalMaterial({ color: 0xff5a5a, roughness: .2, clearcoat: 1 });
+const H = new THREE.MeshPhysicalMaterial({ color: 0xf5f5ff, roughness: .25, clearcoat: 1 });
+const C = new THREE.MeshPhysicalMaterial({ color: 0x333344, roughness: .3, metalness: .3, clearcoat: 1 });
+function water() { const g = new THREE.Group(); const o = new THREE.Mesh(new THREE.SphereGeometry(.42, 32, 32), O); g.add(o);
+  [[-.52, -.36], [.52, -.36]].forEach(([x, y]) => { const h = new THREE.Mesh(new THREE.SphereGeometry(.26, 24, 24), H); h.position.set(x, y, 0); g.add(h); }); return g; }
+function co2() { const g = new THREE.Group(); g.add(new THREE.Mesh(new THREE.SphereGeometry(.36, 32, 32), C));
+  [-.66, .66].forEach(x => { const o = new THREE.Mesh(new THREE.SphereGeometry(.34, 32, 32), O); o.position.x = x; g.add(o); }); return g; }
+const floaters = [];
+[[1.6, 3.6, -3, water], [3.2, -3.8, -2, co2], [8.5, 4.2, -6, water], [-10, -4.5, -14, co2], [-4, 6.5, -16, co2], [7.5, -3.6, -4, water], [-12, 3, -20, water]].forEach(([x, y, z, f], i) => {
+  const m = f(); m.position.set(x, y, z); m.rotation.set(i, i * 2, 0); world.add(m); floaters.push({ m, y, sp: .4 + i * .07, ph: i });
+});
+
+/* --- Depth particles (dust in light) --- */
+const N = isMobile ? 900 : 1800, pos = new Float32Array(N * 3);
+for (let i = 0; i < N; i++) { pos[i * 3] = (Math.random() - .5) * 60; pos[i * 3 + 1] = (Math.random() - .5) * 36; pos[i * 3 + 2] = -Math.random() * 50 + 6; }
+const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+const dot = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.4, 'rgba(200,180,255,.5)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+const pts = new THREE.Points(pg, new THREE.PointsMaterial({ size: .16, map: dot, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xd8c8ff }));
+scene.add(pts);
+
+/* --- Post-processing: soft bloom for glow --- */
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), .55, .6, .82); composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+/* --- Parallax input (mouse, touch, device tilt) --- */
+const target = { x: 0, y: 0 }, cur = { x: 0, y: 0 };
+addEventListener('pointermove', e => { target.x = e.clientX / innerWidth - .5; target.y = e.clientY / innerHeight - .5; });
+addEventListener('deviceorientation', e => { if (e.gamma == null) return; target.x = Math.max(-.5, Math.min(.5, e.gamma / 60)); target.y = Math.max(-.5, Math.min(.5, (e.beta - 45) / 60)); });
+
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); });
+
+const clock = new THREE.Clock();
+function frame() {
+  const t = reduce ? 0 : clock.getElapsedTime();
+  cur.x += (target.x - cur.x) * .05; cur.y += (target.y - cur.y) * .05;
+  camera.position.x = cur.x * 3 + Math.sin(t * .15) * .6; camera.position.y = -cur.y * 2 + Math.cos(t * .12) * .3;
+  camera.lookAt(isMobile ? 0 : 1.5, isMobile ? .8 : 0, -3);
+  atom.rotation.y = t * .25; atom.rotation.x = Math.sin(t * .3) * .2;
+  electrons.forEach(o => { const a = o.a + t * o.s; o.e.position.set(Math.cos(a) * 2.6, Math.sin(a) * 2.6, 0); });
+  dna.rotation.y = t * .35;
+  floaters.forEach(f => { f.m.position.y = f.y + Math.sin(t * f.sp + f.ph) * .35; f.m.rotation.y += reduce ? 0 : .004; f.m.rotation.x += reduce ? 0 : .002; });
+  pts.rotation.y = t * .01; pts.position.z = (t * .4) % 6;
+  composer.render();
+  if (!reduce) requestAnimationFrame(frame);
+}
+frame();
+</script>
+</body></html>
