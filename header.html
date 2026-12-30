@@ -64,7 +64,11 @@
 (() => {
   // Title: words rise in one after another
   const t = document.getElementById('t');
-  'Welcome to J & B Science'.split(' ').forEach((w, i, a) => {
+  const q = new URLSearchParams(location.search);
+  const T = q.get('t') || 'Welcome to J & B Science';
+  if (q.get('s')) document.querySelector('p').textContent = q.get('s');
+  t.dataset.t = T; t.setAttribute('aria-label', T); document.title = T;
+  T.split(' ').forEach((w, i, a) => {
     const s = document.createElement('span');
     s.textContent = w; s.setAttribute('aria-hidden','true');
     s.style.animationDelay = (0.15 + i * 0.14) + 's';
