@@ -54,6 +54,9 @@
   @keyframes wave{0%,100%{opacity:.25}50%{opacity:1}}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
   @media (max-width:520px){.ico{display:none}}
+  a.ilink{display:inline-flex;flex:none;border-radius:50%;outline-offset:4px;transition:transform .25s ease,filter .25s ease;cursor:pointer}
+  a.ilink:hover,a.ilink:focus-visible{transform:scale(1.15);filter:drop-shadow(0 0 10px rgba(255,230,160,.85))}
+  @media (max-width:520px){a.ilink{display:none}}
   @media (prefers-reduced-motion:reduce){*,h1::after{animation:none!important}h1 span,p,.atom{opacity:1;transform:none}}
 </style>
 </head>
@@ -109,6 +112,30 @@
     n.setAttribute('class','ico'); n.setAttribute('viewBox','-30 -30 60 60'); n.setAttribute('aria-hidden','true');
     n.innerHTML = ICONS[ic]; s.replaceWith(n);
   });
+  // Make the icons clickable links to their landing pages
+  (() => {
+    const B = 'https://www.uncoverscience.co.za/home/';
+    const low = T.toLowerCase();
+    const subj = low.includes('chem') ? 'chemistry' : low.includes('life') ? 'life-sciences' : 'physics';
+    const names = {physics:'Physics', chemistry:'Chemistry', 'life-sciences':'Life Sciences'};
+    const kind = ICONS[ic] || ic === 'dna' ? ic : 'atom';
+    const L = {
+      atom: [B + 'physics', 'Physics'],
+      flask: [B + 'chemistry', 'Chemistry'],
+      dna: [B + 'life-sciences', 'Life Sciences'],
+      book: [B + subj + '/learning-materials', names[subj] + ' learning materials'],
+      play: low.includes('youtube') ? ['https://www.youtube.com/channel/UCNyirVtMfxVchQP3rCGp_Ow', 'J & B Science on YouTube'] : [B + 'life-sciences/videos', 'Videos'],
+      mic: [B + 'all-about-us/listen-to-our-podcasts', 'Podcasts'],
+      mail: [B + 'all-about-us/contact-us', 'Contact us']
+    }[kind];
+    if (q.get('l')) L[0] = q.get('l');
+    document.querySelectorAll('.row > svg').forEach(s => {
+      const a = document.createElement('a');
+      a.className = 'ilink'; a.href = L[0]; a.title = 'Go to ' + L[1]; a.setAttribute('aria-label', 'Go to ' + L[1]);
+      a.target = L[0].includes('youtube.com') ? '_blank' : '_top'; a.rel = 'noopener';
+      s.replaceWith(a); a.appendChild(s);
+    });
+  })();
   t.dataset.t = T; t.setAttribute('aria-label', T); document.title = T;
   T.split(' ').forEach((w, i, a) => {
     const s = document.createElement('span');
