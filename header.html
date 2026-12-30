@@ -132,7 +132,7 @@
     document.querySelectorAll('.row > svg').forEach(s => {
       const a = document.createElement('a');
       a.className = 'ilink'; a.href = L[0]; a.title = 'Go to ' + L[1]; a.setAttribute('aria-label', 'Go to ' + L[1]);
-      a.target = L[0].includes('youtube.com') ? '_blank' : '_top'; a.rel = 'noopener';
+      a.target = '_blank'; a.rel = 'noopener';
       s.replaceWith(a); a.appendChild(s);
     });
   })();
