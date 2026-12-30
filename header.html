@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welcome to J &amp; B Science</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:transparent}
+  body{font-family:Lato,'Segoe UI',Helvetica,Arial,sans-serif;color:#fff;position:relative}
+  canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .glow{position:absolute;left:50%;top:50%;width:70%;height:120%;transform:translate(-50%,-50%);
+        background:radial-gradient(ellipse at center,rgba(190,120,255,.32),rgba(129,71,147,0) 65%);
+        animation:breathe 6s ease-in-out infinite;pointer-events:none}
+  .wrap{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 16px;box-sizing:border-box}
+  .row{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2.4vw,28px)}
+  h1{margin:0;position:relative;font-weight:900;font-size:clamp(26px,5.6vw,58px);line-height:1.1;letter-spacing:.005em;color:#fff;
+     text-shadow:0 2px 14px rgba(40,0,80,.45),0 0 28px rgba(210,170,255,.35)}
+  h1::after{content:attr(data-t);position:absolute;inset:0;pointer-events:none;
+     background:linear-gradient(100deg,transparent 0%,transparent 40%,#ffd9a8 47%,#e2c6ff 53%,transparent 60%,transparent 100%);
+     background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;
+     animation:shine 7s ease-in-out 2.2s infinite}
+  h1 span{display:inline-block;opacity:0;transform:translateY(18px) scale(.96);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards}
+  p{margin:14px 0 0;font-size:clamp(13px,1.9vw,21px);font-weight:400;color:#f4ecff;opacity:0;transform:translateY(8px);
+    animation:fade .9s ease 1.3s forwards;text-shadow:0 1px 8px rgba(40,0,80,.35)}
+  .atom{width:clamp(30px,4.6vw,52px);height:clamp(30px,4.6vw,52px);flex:none;opacity:0;animation:fade .9s ease 1s forwards}
+  .atom .o{transform-box:fill-box;transform-origin:center;animation:spin 9s linear infinite}
+  .atom .o:nth-of-type(2){animation-duration:12s;animation-direction:reverse}
+  .atom .o:nth-of-type(3){animation-duration:15s}
+  .atom .n{animation:pulse 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @keyframes fade{to{opacity:1;transform:none}}
+  @keyframes shine{0%{background-position:100% 0}55%,100%{background-position:0% 0}}
+  @keyframes breathe{0%,100%{opacity:.7;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.25);opacity:1}}
+  @media (max-width:520px){.atom{display:none}}
+  @media (prefers-reduced-motion:reduce){*,h1::after{animation:none!important}h1 span,p,.atom{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="glow"></div>
+<div class="wrap">
+  <div class="row">
+    <svg class="atom" viewBox="-30 -30 60 60" aria-hidden="true">
+      <g class="o"><ellipse rx="26" ry="9" fill="none" stroke="#e7d4ff" stroke-width="1.6" opacity=".9"/><circle cx="26" cy="0" r="2.8" fill="#9fe8ff"/></g>
+      <g class="o" style="rotate:60deg"><ellipse rx="26" ry="9" fill="none" stroke="#e7d4ff" stroke-width="1.6" opacity=".9"/><circle cx="-26" cy="0" r="2.8" fill="#ffd28a"/></g>
+      <g class="o" style="rotate:-60deg"><ellipse rx="26" ry="9" fill="none" stroke="#e7d4ff" stroke-width="1.6" opacity=".9"/><circle cx="26" cy="0" r="2.8" fill="#ff9be0"/></g>
+      <circle class="n" r="5" fill="#ffd9a8"/>
+    </svg>
+    <h1 id="t" data-t="Welcome to J &amp; B Science" aria-label="Welcome to J &amp; B Science"></h1>
+    <svg class="atom" viewBox="-30 -30 60 60" aria-hidden="true">
+      <g class="o"><ellipse rx="26" ry="9" fill="none" stroke="#e7d4ff" stroke-width="1.6" opacity=".9"/><circle cx="-26" cy="0" r="2.8" fill="#9fe8ff"/></g>
+      <g class="o" style="rotate:60deg"><ellipse rx="26" ry="9" fill="none" stroke="#e7d4ff" stroke-width="1.6" opacity=".9"/><circle cx="26" cy="0" r="2.8" fill="#ffd28a"/></g>
+      <g class="o" style="rotate:-60deg"><ellipse rx="26" ry="9" fill="none" stroke="#e7d4ff" stroke-width="1.6" opacity=".9"/><circle cx="-26" cy="0" r="2.8" fill="#ff9be0"/></g>
+      <circle class="n" r="5" fill="#ffd9a8"/>
+    </svg>
+  </div>
+  <p>A free online science classroom for curious learners and the teachers who inspire them.</p>
+</div>
+<script>
+(() => {
+  // Title: words rise in one after another
+  const t = document.getElementById('t');
+  'Welcome to J & B Science'.split(' ').forEach((w, i, a) => {
+    const s = document.createElement('span');
+    s.textContent = w; s.setAttribute('aria-hidden','true');
+    s.style.animationDelay = (0.15 + i * 0.14) + 's';
+    t.appendChild(s);
+    if (i < a.length - 1) t.appendChild(document.createTextNode(' '));
+  });
+  // Background: drifting glowing particles linked like molecules
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const c = document.getElementById('c'), x = c.getContext('2d');
+  const cols = ['255,255,255','200,170,255','159,232,255','255,210,140','255,155,224'];
+  let W, H, P = [];
+  const fit = () => {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    W = c.width = c.clientWidth * d; H = c.height = c.clientHeight * d;
+    const n = Math.round(Math.min(70, Math.max(26, c.clientWidth / 18)));
+    P = Array.from({length: n}, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - .5) * .25 * d, vy: (Math.random() - .5) * .18 * d,
+      r: (0.8 + Math.random() * 2.2) * d, ph: Math.random() * 6.28,
+      c: cols[(Math.random() * cols.length) | 0]
+    }));
+  };
+  fit(); addEventListener('resize', fit);
+  const draw = () => {
+    x.clearRect(0, 0, W, H);
+    const L = Math.min(W, H) * 0.55;
+    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+      const a = P[i], b = P[j], dx = a.x - b.x, dy = a.y - b.y, dd = Math.hypot(dx, dy);
+      if (dd < L) { x.strokeStyle = `rgba(230,210,255,${0.16 * (1 - dd / L)})`; x.lineWidth = 1; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); }
+    }
+    for (const p of P) {
+      if (!reduce) { p.x += p.vx; p.y += p.vy; p.ph += .02; }
+      if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10;
+      if (p.y < -10) p.y = H + 10; if (p.y > H + 10) p.y = -10;
+      const a = .35 + .5 * Math.sin(p.ph) ** 2, R = p.r * 3.2;
+      const g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, R);
+      g.addColorStop(0, `rgba(${p.c},${a})`); g.addColorStop(1, `rgba(${p.c},0)`);
+      x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, R, 0, 6.283); x.fill();
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  };
+  draw();
+})();
+</script>
+</body>
+</html>
